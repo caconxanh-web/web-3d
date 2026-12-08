@@ -1,0 +1,142 @@
+{
+  "id": "thuc-vat",
+  "ten": "Tế bào thực vật",
+  "loai_nhan": "nhan_thuc",
+  "hinh_dang": "box",
+  "gioi_thieu": "Tế bào thực vật là tế bào nhân thực có thành tế bào bằng cellulose giúp định hình, có lục lạp để quang hợp và không bào trung tâm lớn.",
+  "bo_phan": [
+    {
+      "key": "thanh",
+      "ten": "Thành tế bào (cellulose)",
+      "ten_khac": ["thành tế bào", "vách tế bào"],
+      "nhom": "chinh",
+      "chuan": "Lớp vỏ cứng bằng cellulose nằm ngoài cùng ở tế bào thực vật, quy định hình dạng ổn định và bảo vệ tế bào.",
+      "mau": "#4d8b31",
+      "model": { "type": "box-shell", "w": 4.2, "h": 3.1, "d": 2.9, "radius": 0.42, "opacity": 0.36 },
+      "neo": [-2.35, 1.45, 0.2]
+    },
+    {
+      "key": "mang",
+      "ten": "Màng sinh chất",
+      "ten_khac": ["màng tế bào"],
+      "nhom": "chinh",
+      "chuan": "Nằm sát bên trong thành tế bào, kiểm soát sự trao đổi các chất đi vào và đi ra khỏi tế bào thực vật.",
+      "mau": "#e5c16b",
+      "model": { "type": "box-shell", "w": 3.92, "h": 2.82, "d": 2.64, "radius": 0.36, "opacity": 0.3 },
+      "neo": [-2.05, -1.25, 0.45]
+    },
+    {
+      "key": "tbc",
+      "ten": "Tế bào chất",
+      "ten_khac": ["chất tế bào"],
+      "nhom": "chinh",
+      "chuan": "Chất keo nằm bên trong màng sinh chất, chứa nhân và các bào quan, là nơi diễn ra các hoạt động chuyển hoá.",
+      "mau": "#dce87b",
+      "model": { "type": "box-shell", "w": 3.76, "h": 2.66, "d": 2.48, "radius": 0.32, "opacity": 0.18 },
+      "neo": [1.85, -1.15, 0.4]
+    },
+    {
+      "key": "nhan",
+      "ten": "Nhân tế bào",
+      "ten_khac": ["nhân", "màng nhân"],
+      "nhom": "chinh",
+      "chuan": "Chứa vật chất di truyền có màng nhân bao bọc, điều khiển mọi hoạt động sống. Ở tế bào thực vật trưởng thành, nhân thường bị đẩy lệch về một bên.",
+      "mau": "#7b4ea3",
+      "model": { "type": "nucleus", "r": 0.62, "pos": [-1.15, 0.45, 0.05], "opacity": 0.55 },
+      "neo": [-1.15, 1.2, 0.35]
+    },
+    {
+      "key": "nhancon",
+      "ten": "Nhân con",
+      "ten_khac": ["hạch nhân"],
+      "nhom": "mo_rong",
+      "chuan": "Khối cầu nhỏ đậm màu nằm trong nhân tế bào, nơi tổng hợp các thành phần cấu tạo nên ribosome.",
+      "mau": "#4a1f6e",
+      "model": { "type": "nucleolus", "r": 0.22, "pos": [-1.12, 0.47, 0.08] },
+      "neo": [-1.05, 0.55, 0.45]
+    },
+    {
+      "key": "lucla",
+      "ten": "Lục lạp",
+      "ten_khac": ["diệp lục", "bào quan quang hợp"],
+      "nhom": "chinh",
+      "chuan": "Chứa sắc tố diệp lục màu xanh lục, hấp thụ ánh sáng Mặt Trời để thực hiện quang hợp, tổng hợp chất hữu cơ cho cây.",
+      "mau": "#2ca02c",
+      "model": {
+        "type": "chloroplast",
+        "positions": [
+          [1.35, 0.92, 0.35],
+          [-1.35, -0.78, 0.35],
+          [1.42, -0.75, -0.25],
+          [-0.25, 1.05, -0.35],
+          [0.35, -1.02, 0.45]
+        ]
+      },
+      "neo": [1.55, 1.15, 0.45]
+    },
+    {
+      "key": "khongbao",
+      "ten": "Không bào trung tâm",
+      "ten_khac": ["không bào", "không bào lớn"],
+      "nhom": "chinh",
+      "chuan": "Túi lớn chứa nước, chất dinh dưỡng và chất dự trữ; chiếm phần lớn thể tích tế bào thực vật và giúp cây giữ sức trương.",
+      "mau": "#4fc3f7",
+      "model": { "type": "central-vacuole", "pos": [0.55, -0.05, -0.1], "scale": [1.18, 0.85, 0.78] },
+      "neo": [0.65, -0.15, 0.55]
+    },
+    {
+      "key": "tithe",
+      "ten": "Ti thể",
+      "ten_khac": ["nhà máy năng lượng"],
+      "nhom": "mo_rong",
+      "chuan": "Thực hiện hô hấp tế bào, tạo năng lượng cho các hoạt động sống của tế bào thực vật.",
+      "mau": "#e0643c",
+      "model": {
+        "type": "mitochondria",
+        "positions": [
+          [-0.45, -0.92, 0.45],
+          [1.45, 0.22, 0.45]
+        ]
+      },
+      "neo": [-0.45, -1.15, 0.55]
+    },
+    {
+      "key": "ribosome",
+      "ten": "Ribosome",
+      "ten_khac": ["ribôxôm"],
+      "nhom": "mo_rong",
+      "chuan": "Những hạt rất nhỏ trong tế bào chất, nơi tổng hợp protein cho tế bào.",
+      "mau": "#1b5e20",
+      "model": { "type": "ribosomes", "count": 26, "mode": "box" },
+      "neo": [-0.15, 1.25, 0.35]
+    },
+    {
+      "key": "luoinoichat",
+      "ten": "Lưới nội chất",
+      "ten_khac": ["mạng lưới nội chất"],
+      "nhom": "mo_rong",
+      "chuan": "Hệ thống túi và ống màng nằm cạnh nhân, tham gia tổng hợp và vận chuyển các chất trong tế bào.",
+      "mau": "#3c8dbc",
+      "model": { "type": "er", "pos": [-1.52, -0.12, 0.25], "scale": 0.82 },
+      "neo": [-1.85, -0.15, 0.45]
+    },
+    {
+      "key": "golgi",
+      "ten": "Bộ máy Golgi",
+      "ten_khac": ["thể Golgi"],
+      "nhom": "mo_rong",
+      "chuan": "Gồm các túi màng dẹt xếp chồng, chế biến, đóng gói và vận chuyển các chất (kể cả vật liệu tạo thành tế bào).",
+      "mau": "#d9538f",
+      "model": { "type": "golgi", "pos": [-0.35, 0.88, 0.42], "scale": 0.85 },
+      "neo": [-0.35, 1.15, 0.55]
+    }
+  ],
+  "do_vui": [
+    { "hoi": "Bộ phận nào bằng cellulose giúp tế bào thực vật có hình dạng ổn định?", "dap_an": "thanh" },
+    { "hoi": "Bào quan nào chứa diệp lục giúp cây thực hiện quang hợp?", "dap_an": "lucla" },
+    { "hoi": "Bộ phận nào chứa nhiều nước và chiếm phần lớn thể tích tế bào thực vật?", "dap_an": "khongbao" },
+    { "hoi": "Bộ phận nào điều khiển mọi hoạt động sống của tế bào thực vật?", "dap_an": "nhan" },
+    { "hoi": "Bào quan nào cung cấp năng lượng nhờ hô hấp tế bào?", "dap_an": "tithe" },
+    { "hoi": "Bộ phận nào kiểm soát các chất đi vào và đi ra khỏi tế bào?", "dap_an": "mang" }
+  ]
+}

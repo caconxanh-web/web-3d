@@ -1,0 +1,147 @@
+{
+  "id": "dong-vat",
+  "ten": "Tế bào động vật",
+  "loai_nhan": "nhan_thuc",
+  "hinh_dang": "sphere",
+  "gioi_thieu": "Tế bào động vật là tế bào nhân thực: có màng nhân bao bọc vật chất di truyền, không có thành tế bào và không có lục lạp.",
+  "bo_phan": [
+    {
+      "key": "mang",
+      "ten": "Màng sinh chất",
+      "ten_khac": ["màng tế bào"],
+      "nhom": "chinh",
+      "chuan": "Lớp màng mỏng bao bọc bên ngoài tế bào động vật, giúp bảo vệ tế bào và kiểm soát các chất đi vào, đi ra khỏi tế bào.",
+      "mau": "#e5b869",
+      "model": { "type": "sphere-shell", "r": 2.2, "opacity": 0.34, "scale": [1.08, 0.96, 1.0] },
+      "neo": [-2.15, 1.25, 0.2]
+    },
+    {
+      "key": "tbc",
+      "ten": "Tế bào chất",
+      "ten_khac": ["chất tế bào"],
+      "nhom": "chinh",
+      "chuan": "Chất keo lỏng nằm bên trong màng sinh chất, chứa các bào quan và là nơi diễn ra các hoạt động sống của tế bào.",
+      "mau": "#f3e38a",
+      "model": { "type": "sphere-shell", "r": 2.08, "opacity": 0.2, "scale": [1.08, 0.96, 1.0] },
+      "neo": [-1.55, -1.25, 0.3]
+    },
+    {
+      "key": "nhan",
+      "ten": "Nhân tế bào",
+      "ten_khac": ["nhân", "màng nhân"],
+      "nhom": "chinh",
+      "chuan": "Có màng nhân bao bọc vật chất di truyền (DNA), điều khiển mọi hoạt động sống của tế bào. Đây là đặc điểm của tế bào nhân thực.",
+      "mau": "#7b4ea3",
+      "model": { "type": "nucleus", "r": 0.72, "pos": [0, 0.1, 0], "opacity": 0.55 },
+      "neo": [0.15, 0.95, 0.35]
+    },
+    {
+      "key": "nhancon",
+      "ten": "Nhân con",
+      "ten_khac": ["hạch nhân"],
+      "nhom": "mo_rong",
+      "chuan": "Cấu trúc hình cầu đậm màu nằm bên trong nhân tế bào, tham gia tạo ra các thành phần của ribosome.",
+      "mau": "#4a1f6e",
+      "model": { "type": "nucleolus", "r": 0.26, "pos": [0.05, 0.12, 0.05] },
+      "neo": [0.1, 0.22, 0.45]
+    },
+    {
+      "key": "tithe",
+      "ten": "Ti thể",
+      "ten_khac": ["nhà máy năng lượng"],
+      "nhom": "mo_rong",
+      "chuan": "Thực hiện hô hấp tế bào, phân giải chất dinh dưỡng để tạo ra năng lượng cung cấp cho các hoạt động sống của tế bào.",
+      "mau": "#e0643c",
+      "model": {
+        "type": "mitochondria",
+        "positions": [
+          [1.25, -0.55, 0.35],
+          [-1.25, 0.65, -0.25],
+          [0.95, 1.05, -0.35]
+        ]
+      },
+      "neo": [1.45, -0.65, 0.45]
+    },
+    {
+      "key": "ribosome",
+      "ten": "Ribosome",
+      "ten_khac": ["ribôxôm"],
+      "nhom": "mo_rong",
+      "chuan": "Các hạt rất nhỏ nằm tự do trong tế bào chất hoặc bám trên lưới nội chất, làm nhiệm vụ tổng hợp protein cho tế bào.",
+      "mau": "#2e7d32",
+      "model": { "type": "ribosomes", "count": 28, "mode": "sphere", "rMin": 0.95, "rMax": 1.85 },
+      "neo": [-0.95, 1.35, 0.3]
+    },
+    {
+      "key": "luoinoichat",
+      "ten": "Lưới nội chất",
+      "ten_khac": ["mạng lưới nội chất"],
+      "nhom": "mo_rong",
+      "chuan": "Hệ thống các ống và túi màng gấp nếp nằm quanh nhân, giúp tổng hợp và vận chuyển protein, lipid trong tế bào.",
+      "mau": "#3c8dbc",
+      "model": { "type": "er", "pos": [-0.72, 0.05, 0.15] },
+      "neo": [-1.25, 0.12, 0.45]
+    },
+    {
+      "key": "golgi",
+      "ten": "Bộ máy Golgi",
+      "ten_khac": ["thể Golgi"],
+      "nhom": "mo_rong",
+      "chuan": "Gồm các túi màng dẹt xếp chồng lên nhau, có vai trò chế biến, đóng gói và phân phối các chất đến nơi cần thiết.",
+      "mau": "#d9538f",
+      "model": { "type": "golgi", "pos": [0.95, 0.25, 0.45] },
+      "neo": [1.45, 0.45, 0.55]
+    },
+    {
+      "key": "lysosome",
+      "ten": "Tiêu thể (Lysosome)",
+      "ten_khac": ["lysosome", "tiêu thể", "lizôxôm"],
+      "nhom": "mo_rong",
+      "chuan": "Túi màng chứa enzyme tiêu hoá, giúp phân huỷ các bào quan già, chất thải và vi sinh vật xâm nhập vào tế bào.",
+      "mau": "#d6a127",
+      "model": {
+        "type": "lysosome",
+        "positions": [
+          [0.35, -1.15, 0.5],
+          [-0.75, -0.95, 0.4],
+          [1.35, 0.75, 0.25]
+        ]
+      },
+      "neo": [0.45, -1.35, 0.55]
+    },
+    {
+      "key": "khongbao_nho",
+      "ten": "Không bào nhỏ",
+      "ten_khac": ["không bào", "túi tiết"],
+      "nhom": "mo_rong",
+      "chuan": "Các túi nhỏ chứa nước, chất dinh dưỡng hoặc chất thải tạm thời. Ở tế bào động vật, không bào có kích thước nhỏ.",
+      "mau": "#5bc0de",
+      "model": {
+        "type": "small-vacuoles",
+        "positions": [
+          [-0.35, -1.35, 0.25],
+          [1.05, -1.1, -0.2]
+        ]
+      },
+      "neo": [-0.35, -1.65, 0.35]
+    },
+    {
+      "key": "trungthe",
+      "ten": "Trung thể",
+      "ten_khac": ["trung tử"],
+      "nhom": "mo_rong",
+      "chuan": "Nằm gần nhân tế bào động vật, giữ vai trò quan trọng trong quá trình phân chia tế bào.",
+      "mau": "#2f9e8f",
+      "model": { "type": "centrosome", "pos": [0.58, 0.85, 0.52] },
+      "neo": [0.75, 1.32, 0.55]
+    }
+  ],
+  "do_vui": [
+    { "hoi": "Bộ phận nào bao bọc và kiểm soát các chất ra vào tế bào động vật?", "dap_an": "mang" },
+    { "hoi": "Bộ phận nào có màng nhân bao bọc vật chất di truyền và điều khiển hoạt động sống?", "dap_an": "nhan" },
+    { "hoi": "Bào quan nào được ví như nhà máy tạo năng lượng cho tế bào?", "dap_an": "tithe" },
+    { "hoi": "Bào quan nào đóng gói và phân phối các chất trong tế bào?", "dap_an": "golgi" },
+    { "hoi": "Bào quan nào chứa enzyme phân huỷ chất thải và bào quan già?", "dap_an": "lysosome" },
+    { "hoi": "Bộ phận nào tham gia trực tiếp vào quá trình phân chia tế bào động vật?", "dap_an": "trungthe" }
+  ]
+}

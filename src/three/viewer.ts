@@ -34,6 +34,7 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
     alpha: true,
     preserveDrawingBuffer: true,
   });
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   stageElement.prepend(renderer.domElement);
 
