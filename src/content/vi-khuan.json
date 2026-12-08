@@ -1,0 +1,140 @@
+{
+  "id": "vi-khuan",
+  "ten": "Vi khuẩn",
+  "loai_nhan": "nhan_so",
+  "hinh_dang": "capsule",
+  "gioi_thieu": "Vi khuẩn là tế bào nhân sơ: vật chất di truyền nằm ở vùng nhân, không có màng nhân bao bọc.",
+  "bo_phan": [
+    {
+      "key": "vo",
+      "ten": "Vỏ nhầy",
+      "ten_khac": ["vỏ", "bao nhầy", "capsule"],
+      "nhom": "mot_so",
+      "chuan": "Lớp ngoài cùng ở một số vi khuẩn. Giúp bảo vệ tế bào, chống lại sự thực bào của bạch cầu và tăng khả năng bám dính. Không phải vi khuẩn nào cũng có.",
+      "hs_mau": "Bảo vệ tế bào, chống thực bào và tăng khả năng bám dính.",
+      "mau": "#5fae4e",
+      "model": { "type": "capsule-shell", "r": 1.25, "opacity": 0.28 },
+      "neo": [3.1, 1.0, 0]
+    },
+    {
+      "key": "thanh",
+      "ten": "Thành tế bào",
+      "ten_khac": ["vách tế bào"],
+      "nhom": "chinh",
+      "chuan": "Nằm ngoài màng sinh chất, giữ cho vi khuẩn có hình dạng ổn định và bảo vệ tế bào khỏi tác động cơ học và áp suất thẩm thấu.",
+      "hs_mau": "Duy trì hình dạng ổn định, bảo vệ khỏi tác động cơ học và áp suất thẩm thấu.",
+      "mau": "#8d949b",
+      "model": { "type": "capsule-shell", "r": 1.1, "opacity": 0.42 },
+      "neo": [-2.9, 0.85, 0]
+    },
+    {
+      "key": "mang",
+      "ten": "Màng sinh chất",
+      "ten_khac": ["màng tế bào"],
+      "nhom": "chinh",
+      "chuan": "Bao bọc tế bào chất, kiểm soát các chất đi vào và đi ra khỏi tế bào.",
+      "hs_mau": "Điều tiết sự trao đổi chất ra vào tế bào.",
+      "mau": "#e7cf9a",
+      "model": { "type": "capsule-shell", "r": 1.03, "opacity": 0.35 },
+      "neo": [-0.9, -1.0, -0.3]
+    },
+    {
+      "key": "tbc",
+      "ten": "Tế bào chất",
+      "ten_khac": ["chất tế bào"],
+      "nhom": "chinh",
+      "chuan": "Chất keo chứa nước, chất dinh dưỡng và ribosome. Là nơi diễn ra phần lớn các hoạt động chuyển hoá của tế bào.",
+      "hs_mau": "Môi trường diễn ra các hoạt động chuyển hoá và trao đổi chất.",
+      "mau": "#e6dc3c",
+      "model": { "type": "capsule-shell", "r": 0.98, "opacity": 0.22 },
+      "neo": [-1.0, -0.3, -0.5]
+    },
+    {
+      "key": "nhan",
+      "ten": "Vùng nhân (chất nhân)",
+      "ten_khac": ["vùng nhân", "chất nhân", "ADN vòng"],
+      "nhom": "chinh",
+      "chuan": "Chứa vật chất di truyền là một phân tử DNA dạng vòng, điều khiển hoạt động sống. Vùng nhân không có màng bao bọc, vì vậy vi khuẩn là tế bào nhân sơ.",
+      "hs_mau": "Mang thông tin di truyền chính (ADN dạng vòng), điều khiển mọi hoạt động sống.",
+      "mau": "#f08a24",
+      "model": { "type": "nucleoid" },
+      "neo": [0.9, -0.42, 0.25]
+    },
+    {
+      "key": "plasmid",
+      "ten": "Plasmid",
+      "ten_khac": ["ADN vòng nhỏ"],
+      "nhom": "mot_so",
+      "chuan": "Phân tử DNA vòng nhỏ nằm ngoài vùng nhân, mang gene bổ sung như gene kháng thuốc kháng sinh. Plasmid có thể truyền từ vi khuẩn này sang vi khuẩn khác.",
+      "hs_mau": "Mang gene bổ sung (thường liên quan kháng thuốc, độc lực…), có thể truyền giữa các vi khuẩn.",
+      "mau": "#2f8f7a",
+      "model": { "type": "plasmid" },
+      "neo": [-1.95, 0.62, 0.1]
+    },
+    {
+      "key": "ribosome",
+      "ten": "Ribosome",
+      "ten_khac": ["ribôxôm"],
+      "nhom": "mo_rong",
+      "chuan": "Bào quan rất nhỏ, không có màng, là nơi tổng hợp protein. Mỗi vi khuẩn có hàng nghìn ribosome.",
+      "hs_mau": "Tổng hợp protein cho tế bào.",
+      "mau": "#2e7d32",
+      "model": { "type": "ribosomes", "count": 18 },
+      "neo": [-0.35, 0.95, 0]
+    },
+    {
+      "key": "hat",
+      "ten": "Hạt dự trữ",
+      "ten_khac": ["hạt vùi", "thể vùi"],
+      "nhom": "mo_rong",
+      "chuan": "Nơi tích trữ chất dinh dưỡng như glycogen, lipid, phosphate để dùng khi môi trường thiếu thức ăn.",
+      "hs_mau": "Dự trữ chất dinh dưỡng (glycogen, lipid, photphat…).",
+      "mau": "#1d6b52",
+      "model": { "type": "granule" },
+      "neo": [0.75, 0.85, 0.1]
+    },
+    {
+      "key": "trunggian",
+      "ten": "Thể trung gian",
+      "ten_khac": ["mezoxom", "mesosome"],
+      "nhom": "mo_rong",
+      "chuan": "Nếp gấp của màng sinh chất từng thấy trong ảnh kính hiển vi điện tử. Ngày nay các nhà khoa học cho rằng đây chủ yếu là sản phẩm phát sinh khi làm tiêu bản, không phải bào quan thật.",
+      "hs_mau": "Nếp gấp màng sinh chất (có thể là kết quả của việc làm hư hại màng tế bào).",
+      "mau": "#c3d23a",
+      "model": { "type": "mesosome" },
+      "neo": [2.15, 0.85, 0]
+    },
+    {
+      "key": "roi",
+      "ten": "Roi (tiên mao)",
+      "ten_khac": ["roi", "tiên mao", "đuôi"],
+      "nhom": "mot_so",
+      "chuan": "Sợi dài như cái đuôi, quay như chân vịt để đẩy vi khuẩn di chuyển trong môi trường lỏng.",
+      "hs_mau": "Giúp vi khuẩn di chuyển trong môi trường lỏng.",
+      "mau": "#1f6f5c",
+      "model": { "type": "flagellum" },
+      "neo": [1.2, -2.85, 0]
+    },
+    {
+      "key": "long",
+      "ten": "Lông (lông mao)",
+      "ten_khac": ["lông", "lông mao", "nhung mao", "pili"],
+      "nhom": "mot_so",
+      "chuan": "Nhiều sợi ngắn phủ bề mặt, giúp vi khuẩn bám vào bề mặt và vật chủ. Một số lông đặc biệt giúp truyền DNA sang vi khuẩn khác (tiếp hợp).",
+      "hs_mau": "Giúp bám vào bề mặt vật chủ hoặc hỗ trợ tiếp hợp, trao đổi vật chất di truyền.",
+      "mau": "#8cc84b",
+      "model": { "type": "pili", "count": 260 },
+      "neo": [-0.6, 1.75, 0]
+    }
+  ],
+  "do_vui": [
+    { "hoi": "Bộ phận nào giúp vi khuẩn di chuyển?", "dap_an": "roi" },
+    { "hoi": "Vật chất di truyền chính nằm ở đâu?", "dap_an": "nhan" },
+    { "hoi": "Bộ phận nào giữ cho vi khuẩn có hình dạng ổn định?", "dap_an": "thanh" },
+    { "hoi": "Bộ phận nào mang gene kháng thuốc và truyền được sang vi khuẩn khác?", "dap_an": "plasmid" },
+    { "hoi": "Protein được tổng hợp ở đâu?", "dap_an": "ribosome" },
+    { "hoi": "Bộ phận nào kiểm soát các chất ra vào tế bào?", "dap_an": "mang" },
+    { "hoi": "Bộ phận nào giúp vi khuẩn bám vào bề mặt?", "dap_an": "long" },
+    { "hoi": "Chất dinh dưỡng dự trữ được cất ở đâu?", "dap_an": "hat" }
+  ]
+}
