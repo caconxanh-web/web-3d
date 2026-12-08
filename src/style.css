@@ -786,6 +786,156 @@ button[aria-pressed="true"] {
   font-weight: 600;
 }
 
+.ok {
+  color: light-dark(#1b7a43, #6ee7a8);
+  font-weight: 600;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.drop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.drop input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+textarea {
+  width: 100%;
+  font: 16px/1.45 "Be Vietnam Pro", system-ui, sans-serif;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+  min-height: 82px;
+  margin-top: 8px;
+}
+
+.ans {
+  white-space: pre-wrap;
+  margin: 12px 0 4px;
+  min-height: 1.5em;
+  line-height: 1.55;
+}
+
+.quiz-question {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 4px 0 8px;
+  color: var(--ink);
+}
+
+.quiz-result {
+  min-height: 1.5em;
+  margin: 10px 0 4px;
+}
+
+.sheet {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  margin-top: 10px;
+  display: block;
+}
+
+.confirm-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.confirm-box h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.confirm-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.confirm-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.confirm-item input[type="checkbox"] {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--primary);
+}
+
+ul.fb {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+
+ul.fb li {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.export-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.export-box h3 {
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.export-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.export-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
 /* ===== Footer ===== */
 .site-footer {
   border-top: 1px solid var(--line);

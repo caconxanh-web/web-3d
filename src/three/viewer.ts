@@ -1,7 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { DrawingResult } from '../ai/drawing-schema';
 import type { CellContent } from '../content/schema';
 import { assembleCell, type AssembledCell } from './assemble';
+import { applyDrawingToAssembledCell } from './drawing-layout';
+import { exportCanvasToPng, exportGroupToGlb } from './export';
 import { createLabelsOverlay, type LabelsController } from './labels';
 import { attachPicking } from './picking';
 
@@ -12,6 +15,13 @@ export interface CellViewer {
   resetView: () => void;
   setSelection: (key: string | null) => void;
   setPresentParts: (keys: ReadonlySet<string>) => void;
+  applyDrawingLayout: (
+    result: DrawingResult,
+    confirmedKeys: ReadonlySet<string>,
+  ) => { presentKeys: Set<string>; studentNotes: Map<string, string> };
+  resetModelLayout: () => void;
+  exportPng: () => Promise<Blob>;
+  exportGlb: () => Promise<Blob>;
   getTriangleCount: () => number;
   dispose: () => void;
 }
@@ -54,31 +64,53 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
   dirLight.position.set(4, 7, 8);
   scene.add(dirLight);
 
-  const assembled: AssembledCell = assembleCell(content, true);
-  scene.add(assembled.group);
-
+  let cutawayEnabled = true;
   let presentKeys: ReadonlySet<string> = new Set(content.bo_phan.map((p) => p.key));
   let selectedKey: string | null = null;
+  let showLabels = true;
 
-  const anchors = new Map<string, THREE.Vector3>();
-  for (const [key, part] of assembled.parts) {
-    anchors.set(key, part.anchor);
+  let assembled: AssembledCell = assembleCell(content, cutawayEnabled);
+  scene.add(assembled.group);
+
+  let labels: LabelsController | null = null;
+  let detachPicking: (() => void) | null = null;
+
+  function bindAssembled(): void {
+    labels?.dispose();
+    detachPicking?.();
+
+    const anchors = new Map<string, THREE.Vector3>();
+    for (const [key, part] of assembled.parts) {
+      anchors.set(key, part.anchor);
+    }
+
+    labels = createLabelsOverlay(labelsElement, content.bo_phan, anchors, onPick);
+    labels.setVisible(showLabels);
+
+    detachPicking = attachPicking({
+      domElement: renderer.domElement,
+      camera,
+      targetGroup: assembled.group,
+      isPresent: (key) => presentKeys.has(key),
+      onPick,
+    });
   }
 
-  const labels: LabelsController = createLabelsOverlay(
-    labelsElement,
-    content.bo_phan,
-    anchors,
-    onPick,
-  );
+  function rebuildAssembled(): void {
+    scene.remove(assembled.group);
+    assembled.dispose();
+    assembled = assembleCell(content, cutawayEnabled);
+    scene.add(assembled.group);
+    bindAssembled();
+  }
 
-  const detachPicking = attachPicking({
-    domElement: renderer.domElement,
-    camera,
-    targetGroup: assembled.group,
-    isPresent: (key) => presentKeys.has(key),
-    onPick,
-  });
+  function syncVisuals(): void {
+    assembled.applyVisualState(presentKeys, selectedKey);
+    labels?.setState(presentKeys, selectedKey);
+  }
+
+  bindAssembled();
+  syncVisuals();
 
   const reduceMotion =
     typeof window.matchMedia === 'function' &&
@@ -97,13 +129,6 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
   resizeObserver.observe(stageElement);
   resize();
 
-  function syncVisuals(): void {
-    assembled.applyVisualState(presentKeys, selectedKey);
-    labels.setState(presentKeys, selectedKey);
-  }
-
-  syncVisuals();
-
   let rafId = 0;
   let disposed = false;
 
@@ -112,17 +137,19 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
     rafId = window.requestAnimationFrame(loop);
     controls.update();
     renderer.render(scene, camera);
-    labels.update(camera, stageElement.clientWidth, stageElement.clientHeight);
+    labels?.update(camera, stageElement.clientWidth, stageElement.clientHeight);
   };
   loop();
 
   return {
     setCutaway(cutaway: boolean) {
+      cutawayEnabled = cutaway;
       assembled.setCutaway(cutaway);
       syncVisuals();
     },
     setShowLabels(show: boolean) {
-      labels.setVisible(show);
+      showLabels = show;
+      labels?.setVisible(show);
     },
     setAutoRotate(enabled: boolean) {
       controls.autoRotate = enabled && !reduceMotion;
@@ -140,6 +167,27 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
       presentKeys = keys;
       syncVisuals();
     },
+    applyDrawingLayout(result: DrawingResult, confirmedKeys: ReadonlySet<string>) {
+      rebuildAssembled();
+      const mapped = applyDrawingToAssembledCell(assembled, content, result, confirmedKeys);
+      presentKeys = mapped.presentKeys;
+      bindAssembled();
+      syncVisuals();
+      return mapped;
+    },
+    resetModelLayout() {
+      presentKeys = new Set(content.bo_phan.map((p) => p.key));
+      rebuildAssembled();
+      syncVisuals();
+    },
+    async exportPng() {
+      renderer.render(scene, camera);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return exportCanvasToPng(renderer.domElement, isDark ? '#101713' : '#f4f7f2');
+    },
+    async exportGlb() {
+      return exportGroupToGlb(assembled.group, presentKeys);
+    },
     getTriangleCount() {
       return assembled.getTriangleCount();
     },
@@ -147,8 +195,8 @@ export function createCellViewer(options: CreateViewerOptions): CellViewer {
       disposed = true;
       window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      detachPicking();
-      labels.dispose();
+      detachPicking?.();
+      labels?.dispose();
       assembled.dispose();
       controls.dispose();
       renderer.dispose();

@@ -43,7 +43,7 @@
       "chuan": "Chứa vật chất di truyền có màng nhân bao bọc, điều khiển mọi hoạt động sống. Ở tế bào thực vật trưởng thành, nhân thường bị đẩy lệch về một bên.",
       "mau": "#7b4ea3",
       "model": { "type": "nucleus", "r": 0.62, "pos": [-1.15, 0.45, 0.05], "opacity": 0.55 },
-      "neo": [-1.15, 1.2, 0.35]
+      "neo": [-1.62, 0.92, 0.35]
     },
     {
       "key": "nhancon",
@@ -108,7 +108,7 @@
       "chuan": "Những hạt rất nhỏ trong tế bào chất, nơi tổng hợp protein cho tế bào.",
       "mau": "#1b5e20",
       "model": { "type": "ribosomes", "count": 26, "mode": "box" },
-      "neo": [-0.15, 1.25, 0.35]
+      "neo": [0.22, 1.48, 0.35]
     },
     {
       "key": "luoinoichat",
@@ -128,7 +128,7 @@
       "chuan": "Gồm các túi màng dẹt xếp chồng, chế biến, đóng gói và vận chuyển các chất (kể cả vật liệu tạo thành tế bào).",
       "mau": "#d9538f",
       "model": { "type": "golgi", "pos": [-0.35, 0.88, 0.42], "scale": 0.85 },
-      "neo": [-0.35, 1.15, 0.55]
+      "neo": [-0.42, 0.72, 0.55]
     }
   ],
   "do_vui": [
