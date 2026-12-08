@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfaf4, #13160f);
+  --paper: light-dark(#ffffff, #1c2016);
+  --ink: light-dark(#2a2330, #ece8f0);
+  --mute: light-dark(#6b6472, #a9a3b0);
+  --pen: light-dark(#6a2c86, #d6a6ec);
+  --hl: light-dark(#7cc63f, #6fb238);
+  --mk: light-dark(#f4e04d, #c9b52a);
+  --blue: light-dark(#2b3fa0, #9fb0ff);
+  --view: light-dark(#f1efe2, #0f120c);
+  --line: light-dark(#e3e0d2, #2c3224);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: "Patrick Hand", "Be Vietnam Pro", cursive;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+
+header {
+  padding: 20px max(4vw, 16px) 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: baseline;
+}
+
+h1 {
+  font-size: clamp(32px, 4.6vw, 48px);
+  color: var(--blue);
+}
+
+h1 span {
+  background: linear-gradient(transparent 62%, var(--mk) 62%);
+}
+
+header p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  max-width: 60ch;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  padding: 0 max(4vw, 16px) 12px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--hl);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav a[aria-current="page"] {
+  background: var(--mk);
+  color: #2a2330;
+  border-color: var(--pen);
+}
+
+.nav a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+main {
+  padding: 8px max(4vw, 16px) 28px;
+}
+
+.card {
+  background: var(--paper);
+  border: 3px solid var(--hl);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+footer {
+  padding: 0 max(4vw, 16px) 28px;
+  color: var(--mute);
+  font-size: 13px;
+}

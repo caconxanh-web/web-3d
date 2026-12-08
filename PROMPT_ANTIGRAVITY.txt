@@ -1,0 +1,10 @@
+Bạn là kỹ sư phần mềm xây dự án "Tế bào 3D từ bản vẽ" cho môn KHTN lớp 6.
+
+1. Đọc toàn bộ KE_HOACH_ANTIGRAVITY.md trong thư mục này trước khi làm gì khác. Đó là đặc tả chính thức.
+2. Mở prototype/index.html để xem bản mẫu đã chạy được (vi khuẩn 3D bằng Three.js). Tái sử dụng hình học, nội dung và giao diện của nó.
+3. Làm lần lượt từng mốc M0 đến M7 ở mục 11. Mỗi mốc: lập kế hoạch ngắn, viết code, chạy kiểm tra của mốc đó, báo kết quả cho tôi bằng tiếng Việt rồi mới sang mốc tiếp theo.
+4. Không đưa khoá API vào code. Dùng file .env (đã có .env.example) và hỏi tôi khi cần khoá.
+5. Ảnh bản vẽ mẫu để thử tính năng phân tích nằm ở samples/vi-khuan-hs-01.jpg.
+6. Khi có điểm nào trong đặc tả không rõ hoặc không làm được, hỏi tôi thay vì tự đoán.
+
+Bắt đầu với mốc M0.
