@@ -18,8 +18,9 @@ test('M2: switches cleanly between #vi-khuan, #dong-vat, and #thuc-vat and picks
     await expect(page.locator('#info h2')).toHaveText(title);
   }
 
-  // Switch to plant cell via navigation link
-  await page.getByRole('link', { name: 'Tế bào thực vật' }).click();
+  // Switch to plant cell via navigation bar
+  const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  await nav.getByRole('link', { name: 'Thực vật' }).click();
   await expect(page).toHaveURL(/#thuc-vat$/);
   await expect(page.locator('h1')).toContainText('Tế bào thực vật');
   await expect(page.locator('#stage canvas')).toBeVisible();
@@ -42,7 +43,7 @@ test('M2: switches cleanly between #vi-khuan, #dong-vat, and #thuc-vat and picks
   await expect(page.locator('#bCut')).toHaveAttribute('aria-pressed', 'true');
 
   // Switch back to bacterium
-  await page.getByRole('link', { name: 'Vi khuẩn' }).click();
+  await nav.getByRole('link', { name: 'Vi khuẩn' }).click();
   await expect(page).toHaveURL(/#vi-khuan$/);
   await expect(page.locator('#chips button')).toHaveCount(11);
 });
