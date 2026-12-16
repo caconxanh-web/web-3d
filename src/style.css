@@ -2048,3 +2048,63 @@ body {
   background: #ffffff;
   display: block;
 }
+
+
+/* ===== UFO Space Race Arena ===== */
+.ufo-banner {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-violet) 18%, var(--surface)),
+    color-mix(in srgb, var(--c-sky) 18%, var(--surface))
+  );
+  border-color: var(--c-violet);
+}
+
+.ufo-space-track {
+  position: relative;
+  border-radius: 20px;
+  padding: 12px 14px;
+  background:
+    radial-gradient(circle at 18% 25%, rgb(167 139 250 / 0.25), transparent 36%),
+    radial-gradient(circle at 78% 72%, rgb(56 189 248 / 0.22), transparent 38%),
+    linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+  border: 3px solid #6366f1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ufo-lane {
+  background: rgb(255 255 255 / 0.08);
+  border-bottom: 1px dashed rgb(148 163 184 / 0.35);
+}
+
+.ufo-finish {
+  background: repeating-linear-gradient(180deg, #38bdf8 0 10px, #a855f7 10px 20px);
+  box-shadow: 0 0 14px rgb(56 189 248 / 0.8);
+}
+
+.ufo-tag {
+  background: #0f172a;
+  color: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+.ufo-sprite {
+  animation: ufo-hover 0.8s ease-in-out infinite alternate;
+}
+
+.winner-lane {
+  background: rgb(250 204 21 / 0.35) !important;
+  box-shadow: inset 0 0 0 2px #facc15;
+}
+
+@keyframes ufo-hover {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
