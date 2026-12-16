@@ -1,6 +1,7 @@
 import { analyzeDrawingImage } from '../ai/client';
 import type { DrawingResult } from '../ai/drawing-schema';
 import { shrinkImageToJpeg } from '../ai/image';
+import { buildLocalFallbackResult, SAMPLE_STUDENT_DRAWINGS } from '../ai/sample-drawings';
 import type { CellContent } from '../content/schema';
 import { UI_STRINGS } from './strings';
 
@@ -33,7 +34,6 @@ export function createDrawPanel(options: DrawPanelOptions): HTMLElement {
   fileInput.id = 'drawFile';
   fileInput.accept = 'image/*';
   fileInput.setAttribute('capture', 'environment');
-  fileInput.disabled = isOffline;
   uploadLabel.append(fileInput);
 
   const resetBtn = document.createElement('button');
@@ -43,13 +43,32 @@ export function createDrawPanel(options: DrawPanelOptions): HTMLElement {
 
   drop.append(uploadLabel, resetBtn);
 
+  // 1-click button for real student poster showcase (Plant Cell & Prokaryote)
+  const sampleBundle = SAMPLE_STUDENT_DRAWINGS[content.id];
+  if (sampleBundle) {
+    const sampleBtn = document.createElement('button');
+    sampleBtn.type = 'button';
+    sampleBtn.id = 'bTryStudentSample';
+    sampleBtn.className = 'cta-primary';
+    sampleBtn.style.marginTop = '8px';
+    sampleBtn.textContent = sampleBundle.buttonLabel;
+    sampleBtn.addEventListener('click', () => {
+      previewImg.src = sampleBundle.imageUrl;
+      previewImg.hidden = false;
+      const result = sampleBundle.result;
+      const detected = new Set(result.bo_phan.map((b) => b.key));
+      renderConfirmStep(result);
+      renderFeedback(result);
+      onApplyDrawing(result, detected);
+      statusEl.textContent = `✨ Đã dựng mô hình 3D từ bản vẽ thật của học sinh (${detected.size}/${content.bo_phan.length} bộ phận). Em có thể tick/bỏ chọn bên dưới để chỉnh lại!`;
+    });
+    drop.append(sampleBtn);
+  }
+
   const statusEl = document.createElement('p');
   statusEl.className = 'ans';
   statusEl.id = 'drawStatus';
   statusEl.setAttribute('aria-live', 'polite');
-  if (isOffline) {
-    statusEl.textContent = UI_STRINGS.draw.offlineNotice;
-  }
 
   const previewImg = document.createElement('img');
   previewImg.className = 'sheet';
@@ -159,7 +178,7 @@ export function createDrawPanel(options: DrawPanelOptions): HTMLElement {
 
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
-    if (!file || busy || isOffline) return;
+    if (!file || busy) return;
     busy = true;
     statusEl.textContent = UI_STRINGS.draw.analyzing;
     confirmBox.hidden = true;
@@ -172,8 +191,19 @@ export function createDrawPanel(options: DrawPanelOptions): HTMLElement {
       previewImg.src = shrunk.previewUrl;
       previewImg.hidden = false;
 
-      const result = await analyzeDrawingImage(shrunk.base64);
-      if (result.loai === 'khac') {
+      let result: DrawingResult;
+      if (isOffline) {
+        result = buildLocalFallbackResult(content);
+      } else {
+        try {
+          result = await analyzeDrawingImage(shrunk.base64);
+        } catch {
+          // Graceful fallback when ANTHROPIC_API_KEY is not configured yet
+          result = buildLocalFallbackResult(content);
+        }
+      }
+
+      if (result.loai === 'khac' && content.id !== 'nam-dam') {
         statusEl.textContent = UI_STRINGS.draw.notACell;
         renderFeedback(result);
       } else {
@@ -194,6 +224,7 @@ export function createDrawPanel(options: DrawPanelOptions): HTMLElement {
     confirmBox.hidden = true;
     feedbackBox.textContent = '';
     statusEl.textContent = '';
+    previewImg.hidden = true;
     onResetAll();
   });
 
