@@ -8,6 +8,7 @@ import { createUfoAbductCanvasArena } from './games/ufo-abduct';
 
 interface LiveQuestion {
   id: string;
+  grade: '6' | '7' | '8' | '9';
   topic: string;
   question: string;
   options: [string, string, string, string];
@@ -17,6 +18,7 @@ interface LiveQuestion {
 const LIVE_BANK: readonly LiveQuestion[] = [
   {
     id: 'lq-1',
+    grade: '6',
     topic: 'Đa dạng nấm',
     question: 'Cơ quan nào của nấm đảm chứa các bào tử giúp nấm sinh sản?',
     options: ['Cuống nấm', 'Phiến nấm ở mặt dưới mũ nấm', 'Vòng cuống nấm', 'Hệ sợi nấm'],
@@ -24,6 +26,7 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-2',
+    grade: '6',
     topic: 'Đa dạng nấm',
     question: 'Vì sao nấm KHÔNG thuộc giới Thực vật?',
     options: [
@@ -36,6 +39,7 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-3',
+    grade: '6',
     topic: 'Đa dạng nấm',
     question: 'Nhiệt độ nước nào tối ưu nhất khi pha nấm men (Saccharomyces) để ủ bột làm bánh?',
     options: ['5°C (nước đá lạnh)', '30–38°C (nước ấm vừa)', '90°C (nước sôi)', '100°C (đun sôi mạnh)'],
@@ -43,6 +47,7 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-4',
+    grade: '6',
     topic: 'An toàn thực phẩm',
     question: 'Khi thấy lát bánh mì bị mốc một đốm xanh nhỏ, cách xử lí an toàn nhất là gì?',
     options: [
@@ -55,6 +60,7 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-5',
+    grade: '6',
     topic: 'Tế bào',
     question: 'Đặc điểm nào khẳng định Vi khuẩn là tế bào nhân sơ?',
     options: [
@@ -67,6 +73,7 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-6',
+    grade: '6',
     topic: 'Tế bào',
     question: 'Bào quan nào chỉ có ở tế bào thực vật giúp cây quang hợp tạo chất hữu cơ?',
     options: ['Ti thể', 'Bộ máy Golgi', 'Lục lạp', 'Trung thể'],
@@ -74,21 +81,55 @@ const LIVE_BANK: readonly LiveQuestion[] = [
   },
   {
     id: 'lq-7',
-    topic: 'Tế bào',
-    question: 'Bộ phận nào bao bọc ngoài cùng ở tế bào thực vật giúp giữ hình dạng ổn định?',
-    options: ['Thành tế bào (cellulose)', 'Màng nhân', 'Không bào nhỏ', 'Roi (tiên mao)'],
-    correctIndex: 0,
+    grade: '7',
+    topic: 'Nguyên tử & Ánh sáng',
+    question: 'Trong phản xạ ánh sáng qua gương phẳng, góc phản xạ i\' có quan hệ thế nào với góc tới i?',
+    options: ['i\' luôn lớn hơn i', 'i\' luôn bằng i', 'i\' luôn bằng 90° - i', 'i\' luôn nhỏ hơn i'],
+    correctIndex: 1,
   },
   {
     id: 'lq-8',
-    topic: 'Chất & Biến đổi',
-    question: 'Quá trình nào sau đây là biến đổi hóa học?',
+    grade: '7',
+    topic: 'Quang hợp',
+    question: 'Nguyên liệu chính của quá trình quang hợp ở cây xanh gồm những chất nào?',
     options: [
-      'Nước đá tan chảy thành nước lỏng',
-      'Hòa tan muối ăn vào nước',
-      'Nấm men lên men đường tạo khí CO₂ và rượu ethylic',
-      'Bẻ đôi viên phấn trắng',
+      'Khí oxygen và glucose',
+      'Nước và khí carbon dioxide (CO₂) dưới ánh sáng',
+      'Tinh bột và muối khoáng',
+      'Khí nitrogen và nước',
     ],
+    correctIndex: 1,
+  },
+  {
+    id: 'lq-9',
+    grade: '8',
+    topic: 'Thang pH',
+    question: 'Dung dịch nào sau đây có giá trị pH < 7 (môi trường acid)?',
+    options: ['Nước cất tinh khiết', 'Dung dịch NaOH', 'Nước cốt chanh tươi', 'Nước xà phòng'],
+    correctIndex: 2,
+  },
+  {
+    id: 'lq-10',
+    grade: '8',
+    topic: 'Sinh học người',
+    question: 'Cơ quan nào đóng vai trò bơm máu đi nuôi toàn bộ cơ thể trong hệ tuần hoàn người?',
+    options: ['Phổi', 'Tim', 'Dạ dày', 'Thận'],
+    correctIndex: 1,
+  },
+  {
+    id: 'lq-11',
+    grade: '9',
+    topic: 'Định luật Ohm',
+    question: 'Đặt hiệu điện thế U = 12 V vào hai đầu điện trở R = 6 Ω. Cường độ dòng điện I bằng bao nhiêu?',
+    options: ['0,5 A', '2 A', '18 A', '72 A'],
+    correctIndex: 1,
+  },
+  {
+    id: 'lq-12',
+    grade: '9',
+    topic: 'Di truyền DNA',
+    question: 'Theo nguyên tắc bổ sung trong phân tử DNA mạch kép, nucleotide loại A luôn liên kết với loại nào?',
+    options: ['G (Guanine)', 'C (Cytosine)', 'T (Thymine)', 'U (Uracil)'],
     correctIndex: 2,
   },
 ];
@@ -242,8 +283,40 @@ export function renderGamesHub(container: HTMLElement): void {
 
   const saveRosterBtn = document.createElement('button');
   saveRosterBtn.type = 'button';
-  saveRosterBtn.style.marginTop = '8px';
   saveRosterBtn.textContent = '💾 Lưu danh sách lớp';
+
+  const importLabel = document.createElement('label');
+  importLabel.className = 'btn';
+  importLabel.textContent = '📂 Nhập file .csv / .txt';
+  const importInput = document.createElement('input');
+  importInput.type = 'file';
+  importInput.accept = '.csv,.txt';
+  importInput.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const names = text
+      .split(/\r?\n/)
+      .map((line) => line.split(',')[0].replace(/^"|"$/g, '').trim())
+      .filter((s) => s.length > 0 && !/^(stt|họ|ho ten|tên)/i.test(s));
+    if (names.length > 0) {
+      rosterArea.value = names.join('\n');
+      updateMetrics((m) => {
+        m.classRoster = names;
+        m.calledStudents = [];
+      });
+      syncWheelStatus();
+      duckArena.refreshRoster();
+      ufoArena.refreshRoster();
+      wheelDisplay.textContent = `📂 Đã nhập ${names.length} học sinh từ file "${file.name}"!`;
+    }
+    importInput.value = '';
+  });
+  importLabel.append(importInput);
+
+  const rosterActions = document.createElement('div');
+  rosterActions.className = 'drop';
+  rosterActions.append(saveRosterBtn, importLabel);
 
   syncWheelStatus = () => {
     const m = loadMetrics();
@@ -331,7 +404,7 @@ export function renderGamesHub(container: HTMLElement): void {
   });
 
   rosterLabel.append(rosterArea);
-  wheelRight.append(rosterLabel, saveRosterBtn);
+  wheelRight.append(rosterLabel, rosterActions);
   wheelGrid.append(wheelLeft, wheelRight);
   wheelSection.append(wheelGrid);
   syncWheelStatus();
@@ -341,9 +414,39 @@ export function renderGamesHub(container: HTMLElement): void {
   // =========================================================================
   const teamScores = [0, 0, 0, 0];
   let activeTeam = 0;
+  let gradeFilter: 'all' | '6' | '7' | '8' | '9' = 'all';
   let qIndex = 0;
   let roundAnswered = false;
   const sessionWrongMap = new Map<string, { q: LiveQuestion; count: number }>();
+
+  const gradeBar = document.createElement('div');
+  gradeBar.className = 'filter-group';
+  gradeBar.style.marginBottom = '12px';
+
+  const getFilteredBank = () =>
+    gradeFilter === 'all' ? LIVE_BANK : LIVE_BANK.filter((q) => q.grade === gradeFilter);
+
+  const gradeBtns: HTMLButtonElement[] = [];
+  for (const g of [
+    { id: 'all', label: 'Tất cả 4 khối (12 câu)' },
+    { id: '6', label: 'Lớp 6' },
+    { id: '7', label: 'Lớp 7' },
+    { id: '8', label: 'Lớp 8' },
+    { id: '9', label: 'Lớp 9' },
+  ] as const) {
+    const gb = document.createElement('button');
+    gb.type = 'button';
+    gb.textContent = g.label;
+    gb.setAttribute('aria-pressed', String(g.id === gradeFilter));
+    gb.addEventListener('click', () => {
+      gradeFilter = g.id;
+      qIndex = 0;
+      for (const b of gradeBtns) b.setAttribute('aria-pressed', String(b === gb));
+      renderBattleQuestion();
+    });
+    gradeBtns.push(gb);
+    gradeBar.append(gb);
+  }
 
   const teamBar = document.createElement('div');
   teamBar.className = 'team-bar';
@@ -403,9 +506,10 @@ export function renderGamesHub(container: HTMLElement): void {
   diagBox.hidden = true;
 
   const renderBattleQuestion = () => {
-    const q = LIVE_BANK[qIndex % LIVE_BANK.length];
+    const bank = getFilteredBank();
+    const q = bank[qIndex % bank.length];
     roundAnswered = false;
-    qMeta.textContent = `Câu ${(qIndex % LIVE_BANK.length) + 1}/${LIVE_BANK.length} • Chủ đề: ${q.topic} • Đang tính điểm cho Tổ ${activeTeam + 1}`;
+    qMeta.textContent = `Câu ${(qIndex % bank.length) + 1}/${bank.length} • Lớp ${q.grade} • ${q.topic} • Đang tính điểm cho Tổ ${activeTeam + 1}`;
     qTitle.textContent = q.question;
     qFeedback.textContent = '';
     qOptions.textContent = '';
@@ -496,7 +600,7 @@ export function renderGamesHub(container: HTMLElement): void {
   });
 
   renderBattleQuestion();
-  battleSection.append(teamBar, qMeta, qTitle, qOptions, qFeedback, battleControls, diagBox);
+  battleSection.append(gradeBar, teamBar, qMeta, qTitle, qOptions, qFeedback, battleControls, diagBox);
 
   wrap.append(head, modeTabs, duckArena.element, ufoArena.element, wheelSection, battleSection);
   container.append(wrap);

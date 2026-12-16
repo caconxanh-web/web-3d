@@ -1,5 +1,6 @@
 import { getCellContent, type CellId } from '../content';
 import { updateMetrics } from '../data/progress-store';
+import { createExtraSimulationsGrid } from './simulations-extra';
 import { UI_STRINGS } from './strings';
 
 function computeMoldDamagePercent(tempC: number, humidityPct: number, days: number): number {
@@ -159,7 +160,7 @@ export function renderLabHub(container: HTMLElement): void {
   const simHead = document.createElement('div');
   simHead.className = 'section-head';
   const simH2 = document.createElement('h2');
-  simH2.textContent = '2. Thí nghiệm Mô phỏng Định lượng — Bài "Đa dạng Nấm"';
+  simH2.textContent = '2. Thí nghiệm Mô phỏng Định lượng (Lớp 6, 8 & 9)';
   const simP = document.createElement('p');
   simP.textContent =
     'Kéo thanh trượt thay đổi các biến số để quan sát hiện tượng theo thời gian thực và rút ra kết luận khoa học.';
@@ -384,6 +385,8 @@ export function renderLabHub(container: HTMLElement): void {
 
   calcCard.append(f1, f2, f3, calcResult);
 
-  wrap.append(head, mHead, modelGrid, compareLink, simHead, simGrid, calcHead, calcCard);
+  const extraSims = createExtraSimulationsGrid();
+
+  wrap.append(head, mHead, modelGrid, compareLink, simHead, simGrid, extraSims, calcHead, calcCard);
   container.append(wrap);
 }

@@ -49,12 +49,15 @@ export function renderKnowledgeHub(container: HTMLElement): void {
   actions.append(btnLab, btnGame);
   heroLeft.append(eyebrow, h1, desc, actions);
 
+  const heroRight = document.createElement('div');
+  heroRight.className = 'hero-right-col';
+
   const statsGrid = document.createElement('div');
   statsGrid.className = 'hero-stats';
   const stats = [
     { value: '4×4', label: 'Khối lớp × Mạch KHTN' },
     { value: '4', label: 'Mô hình 3D xoay 360°' },
-    { value: '5', label: 'Phân khu tương tác' },
+    { value: '4', label: 'Thí nghiệm mô phỏng' },
   ];
   for (const s of stats) {
     const card = document.createElement('div');
@@ -68,7 +71,33 @@ export function renderKnowledgeHub(container: HTMLElement): void {
     card.append(v, l);
     statsGrid.append(card);
   }
-  hero.append(heroLeft, statsGrid);
+
+  const quickLaunch = document.createElement('div');
+  quickLaunch.className = 'quick-launch';
+  const qlTitle = document.createElement('span');
+  qlTitle.className = 'small';
+  qlTitle.style.fontWeight = '700';
+  qlTitle.textContent = '✨ Truy cập nhanh hoạt động nổi bật:';
+
+  const qlPills = document.createElement('div');
+  qlPills.className = 'ql-pills';
+  const shortcuts = [
+    { href: '#thuc-vat', label: '🌿 Tế bào Thực vật 3D' },
+    { href: '#nam-dam', label: '🍄 Nấm đảm 3D' },
+    { href: '#tro-choi', label: '🦆 Đua Vịt & UFO Live' },
+    { href: '#lab-3d', label: '🧪 Lab pH & Mạch Ohm' },
+    { href: '#ai-detective', label: '🕵️ Thám tử Bắt lỗi AI' },
+  ];
+  for (const sc of shortcuts) {
+    const a = document.createElement('a');
+    a.className = 'ql-pill';
+    a.href = sc.href;
+    a.textContent = sc.label;
+    qlPills.append(a);
+  }
+  quickLaunch.append(qlTitle, qlPills);
+  heroRight.append(statsGrid, quickLaunch);
+  hero.append(heroLeft, heroRight);
 
   // ===== Pedagogical Philosophy Banner =====
   const philo = document.createElement('div');

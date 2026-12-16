@@ -15,12 +15,14 @@ test('5-Tab KHTN Digital Portal: Knowledge Hub, Lab 3D + Simulations, AI Detecti
 
   const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
 
-  // Tab 2: Phòng Lab 3D & Thí nghiệm Mô phỏng
+  // Tab 2: Phòng Lab 3D & Thí nghiệm Mô phỏng (Lớp 6, 8 & 9)
   await nav.getByRole('link', { name: /Lab 3D/ }).click();
   await expect(page).toHaveURL(/#lab-3d$/);
   await expect(page.locator('.cell-card')).toHaveCount(4);
   await expect(page.locator('#moldReadout')).toContainText('%');
   await expect(page.locator('#yeastBalloon')).toContainText('ml CO₂');
+  await expect(page.locator('#phReadout')).toContainText('Trung tính');
+  await expect(page.locator('#ohmReadout')).toContainText('Định luật Ohm');
   await expect(page.locator('#calcResult')).toContainText('5.000');
 
   // Open 3D Mushroom model (#nam-dam)
