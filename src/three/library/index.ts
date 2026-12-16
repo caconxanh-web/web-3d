@@ -9,6 +9,13 @@ import { buildGranule } from './granule';
 import { buildLysosome } from './lysosome';
 import { buildMesosome } from './mesosome';
 import { buildMitochondria } from './mitochondria';
+import {
+  buildMushroomCap,
+  buildMushroomGills,
+  buildMushroomMycelium,
+  buildMushroomRing,
+  buildMushroomStem,
+} from './mushroom';
 import { buildNucleoid } from './nucleoid';
 import { buildNucleolus, buildNucleus } from './nucleus';
 import { buildPili } from './pili';
@@ -40,4 +47,9 @@ export const PART_BUILDERS: Record<string, PartBuilder> = {
   golgi: buildGolgi,
   lysosome: buildLysosome,
   centrosome: buildCentrosome,
+  'mushroom-cap': buildMushroomCap,
+  'mushroom-gills': buildMushroomGills,
+  'mushroom-ring': buildMushroomRing,
+  'mushroom-stem': buildMushroomStem,
+  'mushroom-mycelium': buildMushroomMycelium,
 };

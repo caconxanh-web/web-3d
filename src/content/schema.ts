@@ -27,10 +27,10 @@ export const QuizQuestionSchema = z.object({
 
 export const CellContentSchema = z
   .object({
-    id: z.enum(['vi-khuan', 'dong-vat', 'thuc-vat']),
+    id: z.enum(['vi-khuan', 'dong-vat', 'thuc-vat', 'nam-dam']),
     ten: z.string().min(1),
     loai_nhan: z.enum(['nhan_so', 'nhan_thuc']),
-    hinh_dang: z.enum(['capsule', 'sphere', 'box']),
+    hinh_dang: z.enum(['capsule', 'sphere', 'box', 'mushroom']),
     gioi_thieu: z.string().min(1),
     bo_phan: z.array(CellPartSchema).min(1),
     do_vui: z.array(QuizQuestionSchema).min(1),

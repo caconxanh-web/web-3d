@@ -1,15 +1,23 @@
 import type { PartGroup } from '../content/schema';
 
 export const UI_STRINGS = {
-  brandName: 'Sinh học 3D',
-  brandTag: 'KHTN Lớp 6',
+  brandName: 'Cổng KHTN Số',
+  brandTag: '4 Khối • Lớp 6–9',
   menuLabel: 'Menu',
   navAriaLabel: 'Điều hướng chính',
+  portalTabs: {
+    knowledge: 'Trạm Tri Thức',
+    lab: 'Lab 3D & Mô phỏng',
+    ai: 'Dạy & Bắt Lỗi AI',
+    games: 'Đấu Trường Game',
+    stem: 'Triển Lãm QR',
+  },
   nav: {
     home: 'Trang chủ',
     plant: 'Thực vật',
     animal: 'Động vật',
     bacteria: 'Vi khuẩn',
+    mushroom: 'Nấm đảm',
     compare: 'So sánh',
   },
   themeToggle: {
@@ -104,11 +112,13 @@ export const UI_STRINGS = {
     'vi-khuan': 'Tế bào vi khuẩn',
     'dong-vat': 'Tế bào động vật',
     'thuc-vat': 'Tế bào thực vật',
+    'nam-dam': 'Cấu tạo Nấm đảm',
   },
   cellBadges: {
     'vi-khuan': 'Nhân sơ • Hình que',
     'dong-vat': 'Nhân thực • Hình cầu',
     'thuc-vat': 'Nhân thực • Hình hộp',
+    'nam-dam': 'Giới Nấm • Đa bào',
   },
   appSubtitle:
     'Kéo để xoay, cuộn hoặc chụm hai ngón để phóng to, bấm vào bộ phận trên mô hình hoặc danh sách để xem chức năng.',

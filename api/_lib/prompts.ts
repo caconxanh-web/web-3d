@@ -1,4 +1,5 @@
 import dongVat from '../../src/content/dong-vat.json';
+import namDam from '../../src/content/nam-dam.json';
 import thucVat from '../../src/content/thuc-vat.json';
 import viKhuan from '../../src/content/vi-khuan.json';
 
@@ -6,6 +7,7 @@ const CELLS = {
   'vi-khuan': viKhuan,
   'dong-vat': dongVat,
   'thuc-vat': thucVat,
+  'nam-dam': namDam,
 } as const;
 
 export type SupportedCellId = keyof typeof CELLS;

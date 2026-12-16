@@ -1,0 +1,66 @@
+{
+  "id": "nam-dam",
+  "ten": "Cấu tạo Nấm đảm",
+  "loai_nhan": "nhan_thuc",
+  "hinh_dang": "mushroom",
+  "gioi_thieu": "Nấm đảm là nấm đa bào nhân thực, không có lục lạp nên sống dị dưỡng. Cơ thể gồm cơ quan sinh sản (mũ nấm, phiến nấm, cuống nấm) và hệ sợi nấm đan chéo trong giá thể.",
+  "bo_phan": [
+    {
+      "key": "mu_nam",
+      "ten": "Mũ nấm",
+      "ten_khac": ["tán nấm"],
+      "nhom": "chinh",
+      "chuan": "Phần trên cùng hình ô của nấm đảm, có nhiệm vụ che chở, bảo vệ phiến nấm và các bào tử ở mặt dưới khỏi mưa nắng.",
+      "mau": "#c97a40",
+      "model": { "type": "mushroom-cap", "r": 1.85, "opacity": 0.92 },
+      "neo": [0.2, 1.85, 0.35]
+    },
+    {
+      "key": "phien_nam",
+      "ten": "Phiến nấm (chứa bào tử)",
+      "ten_khac": ["phiến nấm", "bào tử"],
+      "nhom": "chinh",
+      "chuan": "Các bản mỏng xếp hình nan quạt ở mặt dưới mũ nấm, là nơi hình thành và phát tán hàng triệu bào tử để nấm sinh sản.",
+      "mau": "#e7d3b0",
+      "model": { "type": "mushroom-gills", "count": 36 },
+      "neo": [1.55, 0.72, 0.4]
+    },
+    {
+      "key": "vong_cuong",
+      "ten": "Vòng cuống nấm",
+      "ten_khac": ["vòng nấm", "bao riêng"],
+      "nhom": "mot_so",
+      "chuan": "Phần màng còn sót lại bao quanh cuống nấm sau khi mũ nấm xòe rộng. Một số loài nấm độc (như nấm độc tán trắng) có vòng cuống rất rõ.",
+      "mau": "#f1e8d6",
+      "model": { "type": "mushroom-ring" },
+      "neo": [-1.05, 0.25, 0.45]
+    },
+    {
+      "key": "cuong_nam",
+      "ten": "Cuống nấm",
+      "ten_khac": ["thân nấm"],
+      "nhom": "chinh",
+      "chuan": "Nâng đỡ mũ nấm lên cao giúp bào tử dễ phát tán theo gió, đồng thời vận chuyển nước và chất dinh dưỡng từ sợi nấm lên mũ nấm.",
+      "mau": "#efe6d5",
+      "model": { "type": "mushroom-stem" },
+      "neo": [-0.95, -0.55, 0.35]
+    },
+    {
+      "key": "soi_nam",
+      "ten": "Hệ sợi nấm",
+      "ten_khac": ["sợi nấm", "khuẩn ti"],
+      "nhom": "chinh",
+      "chuan": "Mạng lưới sợi mảnh màu trắng đan chéo nhau dưới đất hoặc trong thân gỗ mục, giúp bám giữ và hấp thụ nước, chất hữu cơ nuôi nấm.",
+      "mau": "#d9d2c5",
+      "model": { "type": "mushroom-mycelium" },
+      "neo": [0.85, -1.65, 0.3]
+    }
+  ],
+  "do_vui": [
+    { "hoi": "Bộ phận nào nằm ở mặt dưới mũ nấm và chứa các bào tử sinh sản?", "dap_an": "phien_nam" },
+    { "hoi": "Bộ phận nào đan chéo trong đất/gỗ mục để hấp thụ nước và chất dinh dưỡng cho nấm?", "dap_an": "soi_nam" },
+    { "hoi": "Bộ phận nào hình ô giúp che chở và bảo vệ các phiến nấm bên dưới?", "dap_an": "mu_nam" },
+    { "hoi": "Bộ phận nào nâng đỡ mũ nấm lên cao để bào tử dễ phát tán theo gió?", "dap_an": "cuong_nam" },
+    { "hoi": "Phần màng còn sót lại quấn quanh thân sau khi mũ nấm xòe ra gọi là gì?", "dap_an": "vong_cuong" }
+  ]
+}

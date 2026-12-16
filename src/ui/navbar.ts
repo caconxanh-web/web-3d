@@ -1,22 +1,72 @@
 import { UI_STRINGS } from './strings';
 
-export type AppRoute = 'trang-chu' | 'thuc-vat' | 'dong-vat' | 'vi-khuan' | 'so-sanh';
+export type AppRoute =
+  | 'trang-chu'
+  | 'lab-3d'
+  | 'thuc-vat'
+  | 'dong-vat'
+  | 'vi-khuan'
+  | 'nam-dam'
+  | 'so-sanh'
+  | 'ai-detective'
+  | 'tro-choi'
+  | 'trien-lam';
 
-interface NavItem {
+interface TabNavItem {
   route: AppRoute;
   label: string;
+  shortLabel: string;
+  icon: string;
+  matches: (r: AppRoute) => boolean;
 }
 
-const NAV_ITEMS: readonly NavItem[] = [
-  { route: 'trang-chu', label: UI_STRINGS.nav.home },
-  { route: 'thuc-vat', label: UI_STRINGS.nav.plant },
-  { route: 'dong-vat', label: UI_STRINGS.nav.animal },
-  { route: 'vi-khuan', label: UI_STRINGS.nav.bacteria },
-  { route: 'so-sanh', label: UI_STRINGS.nav.compare },
+const PRIMARY_TABS: readonly TabNavItem[] = [
+  {
+    route: 'trang-chu',
+    label: UI_STRINGS.portalTabs.knowledge,
+    shortLabel: 'Tri Thức',
+    icon: '📚',
+    matches: (r) => r === 'trang-chu',
+  },
+  {
+    route: 'lab-3d',
+    label: UI_STRINGS.portalTabs.lab,
+    shortLabel: 'Lab 3D',
+    icon: '🧬',
+    matches: (r) =>
+      r === 'lab-3d' ||
+      r === 'thuc-vat' ||
+      r === 'dong-vat' ||
+      r === 'vi-khuan' ||
+      r === 'nam-dam' ||
+      r === 'so-sanh',
+  },
+  {
+    route: 'ai-detective',
+    label: UI_STRINGS.portalTabs.ai,
+    shortLabel: 'Bắt Lỗi AI',
+    icon: '🕵️',
+    matches: (r) => r === 'ai-detective',
+  },
+  {
+    route: 'tro-choi',
+    label: UI_STRINGS.portalTabs.games,
+    shortLabel: 'Trò Chơi',
+    icon: '🎡',
+    matches: (r) => r === 'tro-choi',
+  },
+  {
+    route: 'trien-lam',
+    label: UI_STRINGS.portalTabs.stem,
+    shortLabel: 'STEM QR',
+    icon: '🏷️',
+    matches: (r) => r === 'trien-lam',
+  },
 ];
 
 export interface NavbarController {
-  element: HTMLElement;
+  headerElement: HTMLElement;
+  bottomNavElement: HTMLElement;
   setActiveRoute: (route: AppRoute) => void;
   dispose: () => void;
 }
@@ -53,29 +103,6 @@ function createLogoSvg(): SVGSVGElement {
   return svg;
 }
 
-function createMenuIconSvg(): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', '18');
-  svg.setAttribute('height', '18');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2.2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-
-  for (const y of [6, 12, 18]) {
-    const line = document.createElementNS(ns, 'line');
-    line.setAttribute('x1', '4');
-    line.setAttribute('y1', String(y));
-    line.setAttribute('x2', '20');
-    line.setAttribute('y2', String(y));
-    svg.append(line);
-  }
-  return svg;
-}
-
 function getEffectiveTheme(): 'light' | 'dark' {
   const attr = document.documentElement.getAttribute('data-theme');
   if (attr === 'light' || attr === 'dark') return attr;
@@ -91,19 +118,22 @@ export function initSavedTheme(): void {
     if (saved === 'light' || saved === 'dark') {
       document.documentElement.setAttribute('data-theme', saved);
     }
+    if (window.localStorage.getItem('tvMode') === 'true') {
+      document.documentElement.setAttribute('data-tv', 'true');
+    }
   } catch {
-    // Ignore storage access errors in restricted environments
+    // Ignore storage access errors
   }
 }
 
 export function createSiteNavbar(initialRoute: AppRoute): NavbarController {
+  // ===== Top Header (Desktop + TV Classroom) =====
   const header = document.createElement('header');
   header.className = 'site-header';
 
   const inner = document.createElement('div');
   inner.className = 'header-inner';
 
-  // Logo
   const logo = document.createElement('a');
   logo.className = 'site-logo';
   logo.href = '#trang-chu';
@@ -121,47 +151,49 @@ export function createSiteNavbar(initialRoute: AppRoute): NavbarController {
 
   logo.append(logoMark, brandText, brandTag);
 
-  // Navigation
   const nav = document.createElement('nav');
   nav.className = 'site-nav';
   nav.setAttribute('aria-label', UI_STRINGS.navAriaLabel);
 
-  const menuBtn = document.createElement('button');
-  menuBtn.type = 'button';
-  menuBtn.className = 'menu-button';
-  menuBtn.setAttribute('popovertarget', 'site-menu');
-  menuBtn.setAttribute('popovertargetaction', 'toggle');
-  menuBtn.setAttribute('aria-controls', 'site-menu');
-  const menuText = document.createElement('span');
-  menuText.textContent = UI_STRINGS.menuLabel;
-  menuBtn.append(createMenuIconSvg(), menuText);
+  const desktopList = document.createElement('ul');
+  desktopList.className = 'site-menu-desktop';
 
-  const menuList = document.createElement('ul');
-  menuList.id = 'site-menu';
-  menuList.className = 'site-menu';
-  menuList.setAttribute('popover', 'auto');
-
-  const links = new Map<AppRoute, HTMLAnchorElement>();
-  for (const item of NAV_ITEMS) {
+  const topLinks: { item: TabNavItem; el: HTMLAnchorElement }[] = [];
+  for (const item of PRIMARY_TABS) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = `#${item.route}`;
-    a.textContent = item.label;
-    a.addEventListener('click', () => {
-      if (menuList.hasAttribute('popover') && typeof menuList.hidePopover === 'function') {
-        try {
-          menuList.hidePopover();
-        } catch {
-          // Popover may already be closed
-        }
-      }
-    });
+    a.textContent = `${item.icon} ${item.label}`;
     li.append(a);
-    menuList.append(li);
-    links.set(item.route, a);
+    desktopList.append(li);
+    topLinks.push({ item, el: a });
   }
 
-  // Theme toggle
+  // TV Presentation Mode Toggle
+  const tvBtn = document.createElement('button');
+  tvBtn.type = 'button';
+  tvBtn.className = 'tv-btn';
+  tvBtn.id = 'bTvMode';
+  const syncTvBtn = () => {
+    const on = document.documentElement.getAttribute('data-tv') === 'true';
+    tvBtn.setAttribute('aria-pressed', String(on));
+    tvBtn.textContent = on ? '📺 TV: Bật' : '📺 TV';
+    tvBtn.title = 'Chế độ trình chiếu TV lớp học (phóng to chữ & nút)';
+  };
+  tvBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-tv') !== 'true';
+    if (next) document.documentElement.setAttribute('data-tv', 'true');
+    else document.documentElement.removeAttribute('data-tv');
+    try {
+      window.localStorage.setItem('tvMode', String(next));
+    } catch {
+      // Ignore
+    }
+    syncTvBtn();
+  });
+  syncTvBtn();
+
+  // Theme Toggle
   const themeBtn = document.createElement('button');
   themeBtn.type = 'button';
   themeBtn.className = 'theme-btn';
@@ -172,8 +204,6 @@ export function createSiteNavbar(initialRoute: AppRoute): NavbarController {
       'aria-label',
       current === 'dark' ? UI_STRINGS.themeToggle.toLight : UI_STRINGS.themeToggle.toDark,
     );
-    themeBtn.title =
-      current === 'dark' ? UI_STRINGS.themeToggle.toLight : UI_STRINGS.themeToggle.toDark;
   };
   themeBtn.addEventListener('click', () => {
     const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
@@ -187,59 +217,41 @@ export function createSiteNavbar(initialRoute: AppRoute): NavbarController {
   });
   syncThemeLabel();
 
-  nav.append(menuBtn, menuList, themeBtn);
+  const actionsWrap = document.createElement('div');
+  actionsWrap.className = 'header-actions';
+  actionsWrap.append(tvBtn, themeBtn);
+
+  nav.append(desktopList, actionsWrap);
   inner.append(logo, nav);
   header.append(inner);
 
-  // Measure inline row vs viewport width to toggle is-wide
-  let lastWidth = 0;
-  let rafMeasure = 0;
+  // ===== Mobile Bottom 5-Tab Bar =====
+  const bottomNav = document.createElement('nav');
+  bottomNav.className = 'mobile-bottom-nav';
+  bottomNav.setAttribute('aria-label', 'Thanh điều hướng 5 phân khu');
 
-  const updateLayout = (force = false) => {
-    const currentWidth = header.clientWidth;
-    const isCurrentlyWide = header.classList.contains('is-wide');
-    if (!force && !isCurrentlyWide && currentWidth <= lastWidth) {
-      return;
-    }
-    lastWidth = currentWidth;
-
-    const wasOpen =
-      menuList.hasAttribute('popover') &&
-      typeof menuList.matches === 'function' &&
-      menuList.matches(':popover-open');
-
-    header.classList.add('is-measuring', 'is-wide');
-    menuList.removeAttribute('popover');
-
-    const fits = inner.scrollWidth <= inner.clientWidth + 1;
-    if (!fits) {
-      header.classList.remove('is-wide');
-      menuList.setAttribute('popover', 'auto');
-      if (wasOpen && typeof menuList.showPopover === 'function') {
-        try {
-          menuList.showPopover();
-        } catch {
-          // Ignore
-        }
-      }
-    }
-
-    window.cancelAnimationFrame(rafMeasure);
-    rafMeasure = window.requestAnimationFrame(() => {
-      header.classList.remove('is-measuring');
-    });
-  };
-
-  const ro = new ResizeObserver(() => updateLayout(false));
-  ro.observe(header);
-  window.requestAnimationFrame(() => updateLayout(true));
+  const bottomLinks: { item: TabNavItem; el: HTMLAnchorElement }[] = [];
+  for (const item of PRIMARY_TABS) {
+    const a = document.createElement('a');
+    a.href = `#${item.route}`;
+    const ic = document.createElement('span');
+    ic.className = 'mb-icon';
+    ic.setAttribute('aria-hidden', 'true');
+    ic.textContent = item.icon;
+    const tx = document.createElement('span');
+    tx.className = 'mb-label';
+    tx.textContent = item.shortLabel;
+    a.append(ic, tx);
+    bottomNav.append(a);
+    bottomLinks.push({ item, el: a });
+  }
 
   function setActiveRoute(route: AppRoute): void {
-    for (const [key, link] of links) {
-      if (key === route) {
-        link.setAttribute('aria-current', 'page');
+    for (const { item, el } of [...topLinks, ...bottomLinks]) {
+      if (item.matches(route)) {
+        el.setAttribute('aria-current', 'page');
       } else {
-        link.removeAttribute('aria-current');
+        el.removeAttribute('aria-current');
       }
     }
   }
@@ -247,11 +259,11 @@ export function createSiteNavbar(initialRoute: AppRoute): NavbarController {
   setActiveRoute(initialRoute);
 
   return {
-    element: header,
+    headerElement: header,
+    bottomNavElement: bottomNav,
     setActiveRoute,
     dispose() {
-      window.cancelAnimationFrame(rafMeasure);
-      ro.disconnect();
+      // No observers to clean up
     },
   };
 }

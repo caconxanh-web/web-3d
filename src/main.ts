@@ -2,28 +2,42 @@ import './style.css';
 import { getCellContent, type CellId } from './content';
 import { triggerBlobDownload } from './three/export';
 import { createCellViewer, type CellViewer } from './three/viewer';
+import { renderAiDetectivePage } from './ui/ai-detective';
 import { createAskPanel } from './ui/ask-panel';
 import { renderPartChips } from './ui/chips';
 import { renderComparePage } from './ui/compare';
 import { createDrawPanel } from './ui/draw-panel';
-import { renderHomePage } from './ui/home';
+import { renderGamesHub } from './ui/games-hub';
+import { renderKnowledgeHub } from './ui/hub-knowledge';
 import { renderInfoPanel } from './ui/info-panel';
+import { renderLabHub } from './ui/lab-hub';
 import { createSiteNavbar, initSavedTheme, type AppRoute } from './ui/navbar';
 import { createQuizPanel } from './ui/quiz';
+import { renderStemExhibition } from './ui/stem-exhibition';
 import { UI_STRINGS } from './ui/strings';
 
 const VALID_ROUTES: readonly AppRoute[] = [
   'trang-chu',
+  'lab-3d',
   'thuc-vat',
   'dong-vat',
   'vi-khuan',
+  'nam-dam',
   'so-sanh',
+  'ai-detective',
+  'tro-choi',
+  'trien-lam',
 ];
 
 const IS_OFFLINE = import.meta.env.VITE_OFFLINE === 'true';
 
-function isCellRoute(route: AppRoute): route is CellId {
-  return route === 'vi-khuan' || route === 'dong-vat' || route === 'thuc-vat';
+function isModelRoute(route: AppRoute): route is CellId {
+  return (
+    route === 'vi-khuan' ||
+    route === 'dong-vat' ||
+    route === 'thuc-vat' ||
+    route === 'nam-dam'
+  );
 }
 
 export function getRouteFromHash(hash: string): AppRoute {
@@ -50,6 +64,32 @@ function createToggleButton(
   return btn;
 }
 
+function createLabSubNav(activeRoute: AppRoute): HTMLElement {
+  const bar = document.createElement('nav');
+  bar.className = 'lab-subnav';
+  bar.setAttribute('aria-label', 'Chuyển nhanh mô hình 3D');
+
+  const items: { route: AppRoute; label: string }[] = [
+    { route: 'lab-3d', label: '← Phòng Lab & Mô phỏng' },
+    { route: 'thuc-vat', label: '🌿 Thực vật' },
+    { route: 'dong-vat', label: '🧬 Động vật' },
+    { route: 'vi-khuan', label: '🦠 Vi khuẩn' },
+    { route: 'nam-dam', label: '🍄 Nấm đảm' },
+    { route: 'so-sanh', label: '📊 So sánh' },
+  ];
+
+  for (const item of items) {
+    const a = document.createElement('a');
+    a.href = `#${item.route}`;
+    a.textContent = item.label;
+    if (item.route === activeRoute) {
+      a.setAttribute('aria-current', 'page');
+    }
+    bar.append(a);
+  }
+  return bar;
+}
+
 initSavedTheme();
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -64,12 +104,14 @@ if (app) {
   footer.className = 'site-footer';
   footer.textContent = UI_STRINGS.footer;
 
-  app.append(navbar.element, main, footer);
+  app.append(navbar.headerElement, main, footer, navbar.bottomNavElement);
 
-  const renderCellPage = (route: CellId) => {
+  const renderModelPage = (route: CellId) => {
     const content = getCellContent(route);
     const wrap = document.createElement('div');
     wrap.className = 'page-wrap';
+
+    wrap.append(createLabSubNav(route));
 
     const header = document.createElement('div');
     header.className = 'viewer-header';
@@ -133,7 +175,6 @@ if (app) {
     }
     let selectedKey: string | null = null;
 
-    // Tab views
     const infoView = document.createElement('div');
     infoView.className = 'view';
     infoView.id = 'v-info';
@@ -231,7 +272,6 @@ if (app) {
       tabs.append(btn);
     }
 
-    // Export Box (PNG, GLB, Offline HTML)
     const exportBox = document.createElement('div');
     exportBox.className = 'export-box';
 
@@ -351,11 +391,24 @@ if (app) {
     main.textContent = '';
 
     if (route === 'trang-chu') {
-      renderHomePage(main);
+      renderKnowledgeHub(main);
+    } else if (route === 'lab-3d') {
+      renderLabHub(main);
+    } else if (route === 'ai-detective') {
+      renderAiDetectivePage(main);
+    } else if (route === 'tro-choi') {
+      renderGamesHub(main);
+    } else if (route === 'trien-lam') {
+      renderStemExhibition(main);
     } else if (route === 'so-sanh') {
+      const subWrap = document.createElement('div');
+      subWrap.className = 'page-wrap';
+      subWrap.style.paddingBottom = '0';
+      subWrap.append(createLabSubNav('so-sanh'));
+      main.append(subWrap);
       renderComparePage(main);
-    } else if (isCellRoute(route)) {
-      renderCellPage(route);
+    } else if (isModelRoute(route)) {
+      renderModelPage(route);
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });

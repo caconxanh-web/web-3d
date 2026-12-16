@@ -20,6 +20,11 @@ const SUGGESTIONS: Record<CellId, readonly string[]> = {
     'Vì sao không bào ở tế bào thực vật rất lớn?',
     'Thành tế bào cellulose có tác dụng gì?',
   ],
+  'nam-dam': [
+    'Vì sao nấm không thuộc giới Thực vật?',
+    'Phiến nấm có vai trò gì đối với nấm đảm?',
+    'Vì sao không nên ăn bánh mì đã bị mốc một góc nhỏ?',
+  ],
 };
 
 export interface AskPanelController {

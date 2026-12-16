@@ -1,26 +1,53 @@
 import { test, expect } from '@playwright/test';
 
-test('Homepage and primary navigation bar work across all sections', async ({ page }) => {
+test('5-Tab KHTN Digital Portal: Knowledge Hub, Lab 3D + Simulations, AI Detective, Games, STEM QR', async ({
+  page,
+}) => {
   await page.goto('/');
 
-  // Homepage hero and 3 cell cards
-  await expect(page.locator('h1')).toContainText('Khám phá Thế giới Tế bào 3D Tương tác');
-  await expect(page.locator('.cell-card')).toHaveCount(3);
+  // Tab 1: Trạm Tri Thức (4 Khối × 4 Mạch)
+  await expect(page.locator('h1')).toContainText('Trạm Tri Thức');
+  await expect(page.locator('#curriculumGrid .curriculum-card')).toHaveCount(5);
 
-  // Navigate via top navbar
+  // Switch filter to "Tất cả 4 khối" -> 17 curriculum entries across Grades 6-9
+  await page.getByRole('button', { name: 'Tất cả 4 khối' }).click();
+  await expect(page.locator('#curriculumGrid .curriculum-card')).toHaveCount(17);
+
   const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
-  await nav.getByRole('link', { name: 'Thực vật' }).click();
-  await expect(page).toHaveURL(/#thuc-vat$/);
-  await expect(page.locator('h1')).toContainText('Tế bào thực vật');
 
-  await nav.getByRole('link', { name: 'Động vật' }).click();
-  await expect(page).toHaveURL(/#dong-vat$/);
-  await expect(page.locator('h1')).toContainText('Tế bào động vật');
+  // Tab 2: Phòng Lab 3D & Thí nghiệm Mô phỏng
+  await nav.getByRole('link', { name: /Lab 3D/ }).click();
+  await expect(page).toHaveURL(/#lab-3d$/);
+  await expect(page.locator('.cell-card')).toHaveCount(4);
+  await expect(page.locator('#moldReadout')).toContainText('%');
+  await expect(page.locator('#yeastBalloon')).toContainText('ml CO₂');
+  await expect(page.locator('#calcResult')).toContainText('5.000');
 
-  await nav.getByRole('link', { name: 'So sánh' }).click();
-  await expect(page).toHaveURL(/#so-sanh$/);
-  await expect(page.locator('.compare-table tbody tr')).toHaveCount(7);
+  // Open 3D Mushroom model (#nam-dam)
+  await page.locator('a[href="#nam-dam"]').first().click();
+  await expect(page).toHaveURL(/#nam-dam$/);
+  await expect(page.locator('#stage canvas')).toBeVisible();
+  await expect(page.locator('#chips button')).toHaveCount(5);
+  await page.locator('#chips button[data-key="phien_nam"]').click();
+  await expect(page.locator('#info h2')).toHaveText('Phiến nấm (chứa bào tử)');
 
-  await nav.getByRole('link', { name: 'Trang chủ' }).click();
-  await expect(page).toHaveURL(/#trang-chu$/);
+  // Tab 3: Xưởng Dạy AI & Thám tử Bắt lỗi AI
+  await nav.getByRole('link', { name: /Bắt Lỗi AI/ }).click();
+  await expect(page).toHaveURL(/#ai-detective$/);
+  await page.locator('#bRunTrap').click();
+  await expect(page.locator('#trapResult')).toContainText('Nấm ăn thông dụng');
+
+  // Tab 4: Đấu Trường Trò Chơi (Vòng quay kép + Trắc nghiệm Live)
+  await nav.getByRole('link', { name: /Đấu Trường Game/ }).click();
+  await expect(page).toHaveURL(/#tro-choi$/);
+  await page.locator('#bSpinWheel').click();
+  await expect(page.locator('#wheelResult')).toContainText('Thử thách:');
+  await page.locator('#bTabBattle').click();
+  await page.locator('.battle-opt-btn').first().click();
+  await expect(page.locator('#battleFeedback')).not.toHaveText('');
+
+  // Tab 5: Triển Lãm STEM & Mã QR
+  await nav.getByRole('link', { name: /Triển Lãm QR/ }).click();
+  await expect(page).toHaveURL(/#trien-lam$/);
+  await expect(page.locator('#stemGallery .stem-card')).toHaveCount(2);
 });

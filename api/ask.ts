@@ -5,7 +5,7 @@ import { buildAskSystemPrompt } from './_lib/prompts';
 import { checkRateLimit, getClientIp } from './_lib/rate-limit';
 
 const AskBodySchema = z.object({
-  cell: z.enum(['vi-khuan', 'dong-vat', 'thuc-vat']),
+  cell: z.enum(['vi-khuan', 'dong-vat', 'thuc-vat', 'nam-dam']),
   selectedKey: z.string().max(40).nullable().optional(),
   question: z.string().trim().min(1).max(500),
 });

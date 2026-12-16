@@ -43,10 +43,11 @@ const REQUIRED_KEYS: Record<CellId, readonly string[]> = {
     'luoinoichat',
     'golgi',
   ],
+  'nam-dam': ['mu_nam', 'phien_nam', 'vong_cuong', 'cuong_nam', 'soi_nam'],
 };
 
-describe('M2: all 3 cell types content and 3D assembly', () => {
-  for (const id of ['vi-khuan', 'dong-vat', 'thuc-vat'] as const) {
+describe('M2 + Mushroom: all 4 3D models content and assembly', () => {
+  for (const id of ['vi-khuan', 'dong-vat', 'thuc-vat', 'nam-dam'] as const) {
     it(`${id} has all required keys, valid 3D parts, and <= 60,000 triangles`, () => {
       const content = getCellContent(id);
       const keys = content.bo_phan.map((p) => p.key);
@@ -56,7 +57,11 @@ describe('M2: all 3 cell types content and 3D assembly', () => {
 
       const assembled = assembleCell(content, true);
       expect(assembled.parts.size).toBe(REQUIRED_KEYS[id].length);
-      expect(assembled.parts.get('ribosome')!.object).toBeInstanceOf(THREE.InstancedMesh);
+      if (id !== 'nam-dam') {
+        expect(assembled.parts.get('ribosome')!.object).toBeInstanceOf(THREE.InstancedMesh);
+      } else {
+        expect(assembled.parts.get('phien_nam')!.object).toBeInstanceOf(THREE.InstancedMesh);
+      }
 
       const triangles = assembled.getTriangleCount();
       expect(triangles).toBeGreaterThan(500);
