@@ -106,9 +106,25 @@ if (app) {
   const footInner = document.createElement('div');
   footInner.className = 'footer-inner';
 
+  const footLeft = document.createElement('div');
+  footLeft.className = 'footer-col footer-left';
+
+  const copyPortal = document.createElement('span');
+  copyPortal.className = 'footer-badge';
+  copyPortal.textContent = UI_STRINGS.copyright.portal;
+
   const copyOwner = document.createElement('p');
   copyOwner.className = 'copyright-owner';
   copyOwner.textContent = UI_STRINGS.copyright.owner;
+
+  const copySchool = document.createElement('p');
+  copySchool.className = 'copyright-school';
+  copySchool.textContent = UI_STRINGS.copyright.school;
+
+  footLeft.append(copyPortal, copyOwner, copySchool);
+
+  const footRight = document.createElement('div');
+  footRight.className = 'footer-col footer-right';
 
   const copyRights = document.createElement('p');
   copyRights.className = 'copyright-rights';
@@ -116,9 +132,10 @@ if (app) {
 
   const footNote = document.createElement('p');
   footNote.className = 'copyright-note';
-  footNote.textContent = `${UI_STRINGS.footer} • ${UI_STRINGS.copyright.credit}`;
+  footNote.textContent = `${UI_STRINGS.footer} ${UI_STRINGS.copyright.credit}`;
 
-  footInner.append(copyOwner, copyRights, footNote);
+  footRight.append(copyRights, footNote);
+  footInner.append(footLeft, footRight);
   footer.append(footInner);
 
   app.append(navbar.headerElement, main, footer, navbar.bottomNavElement);
