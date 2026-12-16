@@ -37,12 +37,12 @@ test('5-Tab KHTN Digital Portal: Knowledge Hub, Lab 3D + Simulations, AI Detecti
   await page.locator('#bRunTrap').click();
   await expect(page.locator('#trapResult')).toContainText('Nấm ăn thông dụng');
 
-  // Tab 4: Đấu Trường Trò Chơi (Đua Vịt, Phi Thuyền UFO, Vòng quay kép, Trắc nghiệm Live)
+  // Tab 4: Đấu Trường Trò Chơi (Canvas 2D Đua Vịt, UFO Bắt Cóc, Vòng quay kép, Trắc nghiệm Live)
   await nav.getByRole('link', { name: /Đấu Trường Game/ }).click();
   await expect(page).toHaveURL(/#tro-choi$/);
-  await expect(page.locator('#duckRiver .duck-lane')).toHaveCount(8);
+  await expect(page.locator('#duck-race-canvas')).toBeVisible();
   await page.locator('#bTabUfo').click();
-  await expect(page.locator('#ufoTrack .ufo-lane')).toHaveCount(8);
+  await expect(page.locator('#ufo-abduct-canvas')).toBeVisible();
   await page.locator('#bTabWheel').click();
   await page.locator('#bSpinWheel').click();
   await expect(page.locator('#wheelResult')).toContainText('Thử thách:');

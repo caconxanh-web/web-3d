@@ -3,6 +3,8 @@ import {
   recordWrongQuestion,
   updateMetrics,
 } from '../data/progress-store';
+import { createDuckRaceCanvasArena } from './games/duck-race';
+import { createUfoAbductCanvasArena } from './games/ufo-abduct';
 
 interface LiveQuestion {
   id: string;
@@ -98,395 +100,6 @@ const CHALLENGES = [
   '🌟 Cộng điểm thưởng +2 cho tổ!',
 ] as const;
 
-const DUCK_COLORS = ['#facc15', '#fde047', '#fbbf24', '#f59e0b', '#fcd34d', '#fef08a'];
-const UFO_DOMES = ['#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#fb7185'];
-
-function createDuckSvg(bodyColor: string): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', '46');
-  svg.setAttribute('height', '36');
-  svg.setAttribute('viewBox', '0 0 46 36');
-  svg.setAttribute('aria-hidden', 'true');
-
-  // Body
-  const body = document.createElementNS(ns, 'ellipse');
-  body.setAttribute('cx', '20');
-  body.setAttribute('cy', '24');
-  body.setAttribute('rx', '14');
-  body.setAttribute('ry', '9');
-  body.setAttribute('fill', bodyColor);
-  body.setAttribute('stroke', '#b45309');
-  body.setAttribute('stroke-width', '1.6');
-
-  // Wing
-  const wing = document.createElementNS(ns, 'path');
-  wing.setAttribute('d', 'M12 23 Q19 19 25 24 Q19 28 12 23 Z');
-  wing.setAttribute('fill', '#f59e0b');
-  wing.setAttribute('opacity', '0.55');
-
-  // Head
-  const head = document.createElementNS(ns, 'circle');
-  head.setAttribute('cx', '31');
-  head.setAttribute('cy', '13');
-  head.setAttribute('r', '8.5');
-  head.setAttribute('fill', bodyColor);
-  head.setAttribute('stroke', '#b45309');
-  head.setAttribute('stroke-width', '1.6');
-
-  // Beak
-  const beak = document.createElementNS(ns, 'path');
-  beak.setAttribute('d', 'M38 12 L45 14.5 L38 17 Z');
-  beak.setAttribute('fill', '#f97316');
-  beak.setAttribute('stroke', '#9a3412');
-  beak.setAttribute('stroke-width', '1');
-
-  // Eye
-  const eye = document.createElementNS(ns, 'circle');
-  eye.setAttribute('cx', '33.5');
-  eye.setAttribute('cy', '11.5');
-  eye.setAttribute('r', '1.8');
-  eye.setAttribute('fill', '#0f172a');
-
-  const glint = document.createElementNS(ns, 'circle');
-  glint.setAttribute('cx', '34.1');
-  glint.setAttribute('cy', '10.9');
-  glint.setAttribute('r', '0.6');
-  glint.setAttribute('fill', '#ffffff');
-
-  svg.append(body, wing, head, beak, eye, glint);
-  return svg;
-}
-
-function createUfoSvg(domeColor: string): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', '50');
-  svg.setAttribute('height', '34');
-  svg.setAttribute('viewBox', '0 0 50 34');
-  svg.setAttribute('aria-hidden', 'true');
-
-  // Engine flame on left
-  const flame = document.createElementNS(ns, 'path');
-  flame.setAttribute('d', 'M2 19 L11 15 L11 23 Z');
-  flame.setAttribute('fill', '#38bdf8');
-  flame.setAttribute('opacity', '0.85');
-
-  // Glass dome
-  const dome = document.createElementNS(ns, 'path');
-  dome.setAttribute('d', 'M17 17 C17 7, 37 7, 37 17 Z');
-  dome.setAttribute('fill', domeColor);
-  dome.setAttribute('stroke', '#e0f2fe');
-  dome.setAttribute('stroke-width', '1.4');
-
-  // Saucer disc
-  const disc = document.createElementNS(ns, 'ellipse');
-  disc.setAttribute('cx', '27');
-  disc.setAttribute('cy', '19');
-  disc.setAttribute('rx', '18');
-  disc.setAttribute('ry', '6.5');
-  disc.setAttribute('fill', '#cbd5e1');
-  disc.setAttribute('stroke', '#334155');
-  disc.setAttribute('stroke-width', '1.5');
-
-  svg.append(flame, dome, disc);
-
-  // Lights along saucer rim
-  for (const cx of [16, 23, 31, 38]) {
-    const light = document.createElementNS(ns, 'circle');
-    light.setAttribute('cx', String(cx));
-    light.setAttribute('cy', '19.5');
-    light.setAttribute('r', '2');
-    light.setAttribute('fill', cx % 2 === 0 ? '#fde047' : domeColor);
-    svg.append(light);
-  }
-
-  return svg;
-}
-
-function playWinChime(): void {
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.1);
-      osc.stop(ctx.currentTime + i * 0.1 + 0.36);
-    });
-  } catch {
-    // Ignore audio context restrictions
-  }
-}
-
-interface RaceArenaOptions {
-  mode: 'duck' | 'ufo';
-  onRosterUpdated: () => void;
-}
-
-function createRaceArena({ mode, onRosterUpdated }: RaceArenaOptions): {
-  element: HTMLElement;
-  refreshPool: () => void;
-} {
-  const isUfo = mode === 'ufo';
-  const section = document.createElement('section');
-  section.className = 'panel';
-  section.id = isUfo ? 'gameUfoSection' : 'gameDuckSection';
-
-  const header = document.createElement('div');
-  header.className = 'duck-header';
-
-  const title = document.createElement('h2');
-  title.textContent = isUfo
-    ? '🛸 Đua Phi Thuyền UFO — Gọi Tên Lên Bảng'
-    : '🦆 Đua Vịt Trên Sông — Gọi Tên Lên Bảng';
-
-  const sub = document.createElement('p');
-  sub.className = 'small';
-
-  const controls = document.createElement('div');
-  controls.className = 'drop';
-
-  const startBtn = document.createElement('button');
-  startBtn.type = 'button';
-  startBtn.id = isUfo ? 'bStartUfoRace' : 'bStartDuckRace';
-  startBtn.className = 'cta-primary';
-  startBtn.textContent = isUfo ? '🚀 Phóng Phi Thuyền!' : '🏁 Xuất phát Đua Vịt!';
-
-  const laneSelect = document.createElement('select');
-  laneSelect.className = 'duck-select';
-  for (const n of [6, 8, 10]) {
-    const opt = document.createElement('option');
-    opt.value = String(n);
-    opt.textContent = isUfo ? `${n} phi thuyền / lượt` : `${n} chú vịt / lượt`;
-    if (n === 8) opt.selected = true;
-    laneSelect.append(opt);
-  }
-
-  const durSelect = document.createElement('select');
-  durSelect.className = 'duck-select';
-  for (const sec of [5, 8, 12]) {
-    const opt = document.createElement('option');
-    opt.value = String(sec);
-    opt.textContent = `Đua ${sec} giây`;
-    if (sec === 6 || sec === 8) opt.selected = sec === 8;
-    durSelect.append(opt);
-  }
-
-  let soundOn = true;
-  const soundBtn = document.createElement('button');
-  soundBtn.type = 'button';
-  soundBtn.textContent = '🔊 Âm thanh';
-  soundBtn.setAttribute('aria-pressed', 'true');
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
-    soundBtn.textContent = soundOn ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
-  });
-
-  const resetBtn = document.createElement('button');
-  resetBtn.type = 'button';
-  resetBtn.textContent = '🔄 Lượt mới (cả lớp)';
-
-  controls.append(startBtn, laneSelect, durSelect, soundBtn, resetBtn);
-
-  const banner = document.createElement('div');
-  banner.className = isUfo ? 'duck-banner ufo-banner' : 'duck-banner';
-  banner.id = isUfo ? 'ufoWinnerBanner' : 'duckWinnerBanner';
-  banner.textContent = isUfo
-    ? 'Bấm "Phóng Phi Thuyền!" — phi thuyền chạm cổng vũ trụ đầu tiên sẽ được mời lên bảng!'
-    : 'Bấm "Xuất phát Đua Vịt!" — chú vịt về đích đầu tiên sẽ được mời lên bảng kèm thử thách!';
-
-  const track = document.createElement('div');
-  track.className = isUfo ? 'ufo-space-track' : 'duck-river';
-  track.id = isUfo ? 'ufoTrack' : 'duckRiver';
-
-  interface Racer {
-    name: string;
-    progress: number;
-    speed: number;
-    el: HTMLElement;
-    laneEl: HTMLElement;
-  }
-
-  let racing = false;
-  let rafId = 0;
-
-  const pickRacers = (): string[] => {
-    const m = loadMetrics();
-    let pool = m.classRoster.filter((n) => !m.calledStudents.includes(n));
-    if (pool.length === 0) {
-      updateMetrics((draft) => {
-        draft.calledStudents = [];
-      });
-      pool = [...m.classRoster];
-    }
-    const maxLanes = Math.min(Number(laneSelect.value) || 8, pool.length);
-    const shuffled = [...pool];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled.slice(0, maxLanes);
-  };
-
-  const renderLanes = (names: string[]): Racer[] => {
-    track.textContent = '';
-
-    const finishLine = document.createElement('div');
-    finishLine.className = isUfo ? 'duck-finish-line ufo-finish' : 'duck-finish-line';
-    finishLine.textContent = isUfo ? '⚡' : '🏁';
-    track.append(finishLine);
-
-    const racers: Racer[] = [];
-    names.forEach((name, idx) => {
-      const lane = document.createElement('div');
-      lane.className = isUfo ? 'duck-lane ufo-lane' : 'duck-lane';
-
-      const laneNum = document.createElement('span');
-      laneNum.className = 'duck-lane-num';
-      laneNum.textContent = `${idx + 1}`;
-
-      const sprite = document.createElement('div');
-      sprite.className = isUfo ? 'duck-sprite ufo-sprite' : 'duck-sprite';
-      sprite.style.left = '2%';
-
-      const tag = document.createElement('span');
-      tag.className = isUfo ? 'duck-tag ufo-tag' : 'duck-tag';
-      tag.textContent = name;
-
-      const icon = isUfo
-        ? createUfoSvg(UFO_DOMES[idx % UFO_DOMES.length])
-        : createDuckSvg(DUCK_COLORS[idx % DUCK_COLORS.length]);
-
-      sprite.append(tag, icon);
-      lane.append(laneNum, sprite);
-      track.append(lane);
-
-      racers.push({
-        name,
-        progress: 2,
-        speed: 0.25,
-        el: sprite,
-        laneEl: lane,
-      });
-    });
-
-    const m = loadMetrics();
-    const rem = m.classRoster.filter((n) => !m.calledStudents.includes(n)).length;
-    sub.textContent = `Danh sách lớp hiện tại: ${m.classRoster.length} HS • Còn ${rem} em chưa lên bảng trong lượt này.`;
-    return racers;
-  };
-
-  renderLanes(pickRacers());
-
-  laneSelect.addEventListener('change', () => {
-    if (!racing) renderLanes(pickRacers());
-  });
-
-  resetBtn.addEventListener('click', () => {
-    window.cancelAnimationFrame(rafId);
-    racing = false;
-    startBtn.disabled = false;
-    updateMetrics((m) => {
-      m.calledStudents = [];
-    });
-    onRosterUpdated();
-    banner.textContent = isUfo
-      ? 'Đã làm mới lượt gọi — toàn bộ phi đội UFO sẵn sàng!'
-      : 'Đã làm mới lượt gọi — tất cả chú vịt đã sẵn sàng!';
-    renderLanes(pickRacers());
-  });
-
-  startBtn.addEventListener('click', () => {
-    if (racing) return;
-    racing = true;
-    startBtn.disabled = true;
-
-    const racers = renderLanes(pickRacers());
-    const durationMs = (Number(durSelect.value) || 8) * 1000;
-    const baseStepPerFrame = 82 / ((durationMs / 1000) * 60);
-
-    for (const r of racers) {
-      r.speed = baseStepPerFrame * (0.7 + Math.random() * 0.6);
-    }
-
-    banner.textContent = isUfo
-      ? '🚀 CÁC PHI THUYỀN UFO ĐANG TĂNG TỐC XUYÊN VŨ TRỤ…'
-      : '📣 CÁC CHÚ VỊT ĐANG BỨT TỐC VỀ ĐÍCH…';
-
-    const step = () => {
-      if (!racing) return;
-      let winner: Racer | null = null;
-
-      for (const r of racers) {
-        if (Math.random() < 0.06) {
-          r.speed = baseStepPerFrame * (0.55 + Math.random() * 1.15);
-        }
-        r.progress = Math.min(84, r.progress + r.speed);
-        r.el.style.left = `${r.progress.toFixed(1)}%`;
-        if (r.progress >= 84 && !winner) {
-          winner = r;
-        }
-      }
-
-      if (winner) {
-        racing = false;
-        startBtn.disabled = false;
-        winner.laneEl.classList.add('winner-lane');
-        if (soundOn) playWinChime();
-
-        const challenge = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
-        updateMetrics((draft) => {
-          draft.wheelSpins += 1;
-          draft.calledStudents.push(winner!.name);
-        });
-        onRosterUpdated();
-
-        banner.textContent = '';
-        const winTitle = document.createElement('div');
-        winTitle.className = 'wheel-winner';
-        winTitle.textContent = isUfo
-          ? `🛸 Phi thuyền về đích: ${winner.name}!`
-          : `🏆 Chú vịt vô địch: ${winner.name}!`;
-        const winChal = document.createElement('div');
-        winChal.className = 'wheel-challenge';
-        winChal.textContent = `Thử thách: ${challenge}`;
-        banner.append(winTitle, winChal);
-
-        const m = loadMetrics();
-        const rem = m.classRoster.filter((n) => !m.calledStudents.includes(n)).length;
-        sub.textContent = `Danh sách lớp hiện tại: ${m.classRoster.length} HS • Còn ${rem} em chưa lên bảng trong lượt này.`;
-        return;
-      }
-
-      rafId = window.requestAnimationFrame(step);
-    };
-
-    rafId = window.requestAnimationFrame(step);
-  });
-
-  header.append(title, sub, controls);
-  section.append(header, banner, track);
-
-  return {
-    element: section,
-    refreshPool: () => {
-      if (!racing) renderLanes(pickRacers());
-    },
-  };
-}
-
 export function renderGamesHub(container: HTMLElement): void {
   const wrap = document.createElement('div');
   wrap.className = 'page-wrap';
@@ -498,7 +111,7 @@ export function renderGamesHub(container: HTMLElement): void {
   h1.textContent = 'Đấu Trường Trò Chơi (Live TV & Tự Luyện)';
   const sub = document.createElement('p');
   sub.textContent =
-    'Gọi tên lên bảng cực vui trên TV lớp học với Đua Vịt, Đua Phi Thuyền UFO, Vòng Quay Kép, Chia nhóm ngẫu nhiên và Đấu Trường Trắc Nghiệm Live.';
+    'Hai sân khấu Canvas 2D sinh động cho TV lớp học: Đua Vịt Trên Sông & Phi Thuyền UFO Quét Tia Sáng, cùng Vòng Quay Kép, Chia nhóm và Trắc Nghiệm Live.';
   titleBox.append(h1, sub);
   head.append(titleBox);
 
@@ -518,33 +131,27 @@ export function renderGamesHub(container: HTMLElement): void {
 
   let syncWheelStatus = () => {};
 
-  const duckArena = createRaceArena({
-    mode: 'duck',
-    onRosterUpdated: () => {
-      syncWheelStatus();
-      ufoArena.refreshPool();
-    },
+  const duckArena = createDuckRaceCanvasArena(() => {
+    syncWheelStatus();
+    ufoArena.refreshRoster();
   });
 
-  const ufoArena = createRaceArena({
-    mode: 'ufo',
-    onRosterUpdated: () => {
-      syncWheelStatus();
-      duckArena.refreshPool();
-    },
+  const ufoArena = createUfoAbductCanvasArena(() => {
+    syncWheelStatus();
+    duckArena.refreshRoster();
   });
   ufoArena.element.hidden = true;
 
   const btnModeDuck = document.createElement('button');
   btnModeDuck.type = 'button';
   btnModeDuck.id = 'bTabDuck';
-  btnModeDuck.textContent = '🦆 1. Đua Vịt Gọi Tên';
+  btnModeDuck.textContent = '🦆 1. Đua Vịt Trên Sông';
   btnModeDuck.setAttribute('aria-pressed', 'true');
 
   const btnModeUfo = document.createElement('button');
   btnModeUfo.type = 'button';
   btnModeUfo.id = 'bTabUfo';
-  btnModeUfo.textContent = '🛸 2. Phi Thuyền UFO';
+  btnModeUfo.textContent = '🛸 2. Phi Thuyền UFO Bắt Cóc';
   btnModeUfo.setAttribute('aria-pressed', 'false');
 
   const btnModeWheel = document.createElement('button');
@@ -568,6 +175,8 @@ export function renderGamesHub(container: HTMLElement): void {
     ufoArena.element.hidden = tab !== 'ufo';
     wheelSection.hidden = tab !== 'wheel';
     battleSection.hidden = tab !== 'battle';
+    if (tab === 'duck') duckArena.refreshRoster();
+    if (tab === 'ufo') ufoArena.refreshRoster();
   };
 
   btnModeDuck.addEventListener('click', () => activateTab('duck'));
@@ -623,7 +232,8 @@ export function renderGamesHub(container: HTMLElement): void {
   const wheelRight = document.createElement('div');
   const rosterLabel = document.createElement('label');
   rosterLabel.className = 'field-box';
-  rosterLabel.textContent = 'Danh sách lớp (dùng chung cho Đua Vịt, UFO & Vòng quay — mỗi dòng 1 HS):';
+  rosterLabel.textContent =
+    'Danh sách lớp (dùng chung cho Đua Vịt, UFO & Vòng quay — mỗi dòng 1 học sinh):';
 
   const rosterArea = document.createElement('textarea');
   rosterArea.id = 'rosterInput';
@@ -652,8 +262,8 @@ export function renderGamesHub(container: HTMLElement): void {
       m.calledStudents = m.calledStudents.filter((c) => names.includes(c));
     });
     syncWheelStatus();
-    duckArena.refreshPool();
-    ufoArena.refreshPool();
+    duckArena.refreshRoster();
+    ufoArena.refreshRoster();
     wheelDisplay.textContent = `Đã lưu danh sách ${names.length} học sinh cho cả Đua Vịt, UFO & Vòng quay!`;
   });
 
@@ -673,8 +283,8 @@ export function renderGamesHub(container: HTMLElement): void {
       draft.wheelSpins += 1;
       draft.calledStudents.push(chosen);
     });
-    duckArena.refreshPool();
-    ufoArena.refreshPool();
+    duckArena.refreshRoster();
+    ufoArena.refreshRoster();
 
     wheelDisplay.textContent = '';
     const nameEl = document.createElement('div');
@@ -692,8 +302,8 @@ export function renderGamesHub(container: HTMLElement): void {
       m.calledStudents = [];
     });
     syncWheelStatus();
-    duckArena.refreshPool();
-    ufoArena.refreshPool();
+    duckArena.refreshRoster();
+    ufoArena.refreshRoster();
     wheelDisplay.textContent = 'Đã làm mới lượt gọi — toàn bộ lớp sẵn sàng!';
   });
 
