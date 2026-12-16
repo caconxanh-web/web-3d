@@ -1806,6 +1806,26 @@ body {
 .footer-right {
   align-items: flex-end;
   text-align: right;
+  gap: 6px;
+}
+
+.footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.footer-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .footer-badge {
@@ -1873,5 +1893,9 @@ body {
   .footer-right {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .footer-tags {
+    justify-content: flex-start;
   }
 }

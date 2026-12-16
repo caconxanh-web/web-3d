@@ -198,14 +198,13 @@ export const UI_STRINGS = {
     mot_so: 'Có ở một số tế bào',
     mo_rong: 'Mở rộng',
   } satisfies Record<PartGroup, string>,
-  footer:
-    'Mô hình 3D & thí nghiệm mô phỏng mang tính trực quan sư phạm phục vụ môn KHTN THCS (chương trình GDPT 2018).',
+  footer: 'Mô hình 3D & thí nghiệm mô phỏng trực quan phục vụ môn KHTN THCS.',
   copyright: {
     portal: 'Cổng Học Tập Số KHTN (Lớp 6–9)',
     owner: '© 2026 Cô Lê Thị Việt Hà',
     school: 'Trường THCS Nguyễn An Khương',
     rights:
-      'Bảo lưu mọi quyền về ý tưởng sư phạm và biên soạn học liệu. Khuyến khích sử dụng cho mục đích dạy học, tự ôn tập và nghiên cứu giáo dục phi thương mại.',
-    credit: 'Phát triển trên nền tảng Web 3D (Three.js) & AI có trách nhiệm trong giáo dục.',
+      'Bản quyền ý tưởng sư phạm & học liệu — dành cho dạy học, tự ôn tập và nghiên cứu giáo dục phi thương mại.',
+    tags: ['📚 Chương trình GDPT 2018', '🧊 Web 3D (Three.js)', '🤖 AI có trách nhiệm'],
   },
 } as const;

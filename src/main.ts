@@ -132,9 +132,18 @@ if (app) {
 
   const footNote = document.createElement('p');
   footNote.className = 'copyright-note';
-  footNote.textContent = `${UI_STRINGS.footer} ${UI_STRINGS.copyright.credit}`;
+  footNote.textContent = UI_STRINGS.footer;
 
-  footRight.append(copyRights, footNote);
+  const tagRow = document.createElement('div');
+  tagRow.className = 'footer-tags';
+  for (const label of UI_STRINGS.copyright.tags) {
+    const chip = document.createElement('span');
+    chip.className = 'footer-tag';
+    chip.textContent = label;
+    tagRow.append(chip);
+  }
+
+  footRight.append(copyRights, footNote, tagRow);
   footInner.append(footLeft, footRight);
   footer.append(footInner);
 
