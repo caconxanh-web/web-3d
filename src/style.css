@@ -1809,12 +1809,23 @@ body {
   gap: 6px;
 }
 
+.footer-bottom {
+  max-inline-size: 1200px;
+  margin: 18px auto 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
 .footer-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 4px;
+  justify-content: center;
+  gap: 8px;
 }
 
 .footer-tag {
@@ -1823,7 +1834,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -1893,9 +1904,5 @@ body {
   .footer-right {
     align-items: flex-start;
     text-align: left;
-  }
-
-  .footer-tags {
-    justify-content: flex-start;
   }
 }

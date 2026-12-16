@@ -130,6 +130,11 @@ if (app) {
   copyRights.className = 'copyright-rights';
   copyRights.textContent = UI_STRINGS.copyright.rights;
 
+  footRight.append(copyRights);
+
+  const footBottom = document.createElement('div');
+  footBottom.className = 'footer-bottom';
+
   const footNote = document.createElement('p');
   footNote.className = 'copyright-note';
   footNote.textContent = UI_STRINGS.footer;
@@ -143,9 +148,9 @@ if (app) {
     tagRow.append(chip);
   }
 
-  footRight.append(copyRights, footNote, tagRow);
+  footBottom.append(footNote, tagRow);
   footInner.append(footLeft, footRight);
-  footer.append(footInner);
+  footer.append(footInner, footBottom);
 
   app.append(navbar.headerElement, main, footer, navbar.bottomNavElement);
 
