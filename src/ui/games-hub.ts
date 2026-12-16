@@ -308,206 +308,48 @@ export function renderGamesHub(container: HTMLElement): void {
   syncWheelStatus();
 
   // =========================================================================
-  // GAME 1B: ĐUA VỊT GỌI TÊN LÊN BẢNG (LIVE TV — DÙNG CHUNG DANH SÁCH LỚP)
+  // GAME 1B: TRƯỜNG ĐUA VỊT GỌI TÊN LÊN BẢNG (TÍCH HỢP BẢN ĐẦY ĐỦ CỦA GIÁO VIÊN)
   // =========================================================================
   const duckHeader = document.createElement('div');
   duckHeader.className = 'duck-header';
 
   const duckTitle = document.createElement('h2');
-  duckTitle.textContent = '🦆 Đường Đua Vịt Gọi Tên Lên Bảng';
+  duckTitle.textContent = '🦆 Trường Đua Vịt & Gọi Tên Lên Bảng (Bản đầy đủ)';
 
   const duckSub = document.createElement('p');
   duckSub.className = 'small';
-  duckSub.id = 'duckSub';
+  duckSub.textContent =
+    'Tích hợp trực tiếp ứng dụng Trường Đua Gọi Tên (Đua vịt, Vòng quay, Đua xe, nhập danh sách Excel, hiệu ứng pháo giấy & âm thanh).';
 
   const duckControls = document.createElement('div');
   duckControls.className = 'drop';
 
-  const duckStartBtn = document.createElement('button');
-  duckStartBtn.type = 'button';
-  duckStartBtn.id = 'bStartDuckRace';
-  duckStartBtn.className = 'cta-primary';
-  duckStartBtn.textContent = '🏁 Xuất phát Đua Vịt!';
+  const openFullLink = document.createElement('a');
+  openFullLink.className = 'cta-primary';
+  openFullLink.href = '/goi-ten-dua-vit.html';
+  openFullLink.target = '_blank';
+  openFullLink.rel = 'noopener noreferrer';
+  openFullLink.textContent = '📺 Mở toàn màn hình (Chiếu TV lớp học) ↗';
 
-  const duckResetBtn = document.createElement('button');
-  duckResetBtn.type = 'button';
-  duckResetBtn.id = 'bResetDuckRace';
-  duckResetBtn.textContent = '🔄 Lượt mới (gọi lại cả lớp)';
+  const reloadFrameBtn = document.createElement('button');
+  reloadFrameBtn.type = 'button';
+  reloadFrameBtn.textContent = '🔄 Tải lại trường đua';
 
-  const duckLaneSelect = document.createElement('select');
-  duckLaneSelect.id = 'duckLaneCount';
-  duckLaneSelect.className = 'duck-select';
-  for (const n of [6, 8, 10]) {
-    const opt = document.createElement('option');
-    opt.value = String(n);
-    opt.textContent = `${n} chú vịt / lượt đua`;
-    if (n === 8) opt.selected = true;
-    duckLaneSelect.append(opt);
-  }
+  duckControls.append(openFullLink, reloadFrameBtn);
 
-  duckControls.append(duckStartBtn, duckLaneSelect, duckResetBtn);
+  const duckFrame = document.createElement('iframe');
+  duckFrame.className = 'duck-iframe';
+  duckFrame.id = 'duckRaceFrame';
+  duckFrame.title = 'Trường Đua Vịt Gọi Tên Lên Bảng';
+  duckFrame.src = '/goi-ten-dua-vit.html';
+  duckFrame.setAttribute('allowfullscreen', 'true');
 
-  const duckBanner = document.createElement('div');
-  duckBanner.className = 'duck-banner';
-  duckBanner.id = 'duckWinnerBanner';
-  duckBanner.textContent =
-    'Bấm "Xuất phát Đua Vịt!" — chú vịt về đích đầu tiên sẽ được mời lên bảng kèm thử thách!';
-
-  const duckRiver = document.createElement('div');
-  duckRiver.className = 'duck-river';
-  duckRiver.id = 'duckRiver';
-
-  let duckRacing = false;
-  let duckRafId = 0;
-
-  interface DuckRacer {
-    name: string;
-    progress: number;
-    speed: number;
-    el: HTMLElement;
-  }
-
-  const pickDuckRacers = (): string[] => {
-    const m = loadMetrics();
-    let pool = m.classRoster.filter((n) => !m.calledStudents.includes(n));
-    if (pool.length === 0) {
-      updateMetrics((draft) => {
-        draft.calledStudents = [];
-      });
-      pool = [...m.classRoster];
-    }
-    const maxLanes = Math.min(Number(duckLaneSelect.value) || 8, pool.length);
-    const shuffled = [...pool];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled.slice(0, maxLanes);
-  };
-
-  const renderDuckLanes = (names: string[]): DuckRacer[] => {
-    duckRiver.textContent = '';
-    const finishLine = document.createElement('div');
-    finishLine.className = 'duck-finish-line';
-    finishLine.textContent = '🏁';
-    duckRiver.append(finishLine);
-
-    const racers: DuckRacer[] = [];
-    names.forEach((name, idx) => {
-      const lane = document.createElement('div');
-      lane.className = 'duck-lane';
-
-      const laneNum = document.createElement('span');
-      laneNum.className = 'duck-lane-num';
-      laneNum.textContent = `${idx + 1}`;
-
-      const sprite = document.createElement('div');
-      sprite.className = 'duck-sprite';
-      sprite.style.left = '2%';
-
-      const tag = document.createElement('span');
-      tag.className = 'duck-tag';
-      tag.textContent = name;
-
-      const emoji = document.createElement('span');
-      emoji.className = 'duck-emoji';
-      emoji.textContent = '🦆';
-
-      sprite.append(tag, emoji);
-      lane.append(laneNum, sprite);
-      duckRiver.append(lane);
-
-      racers.push({
-        name,
-        progress: 2,
-        speed: 0.25 + Math.random() * 0.25,
-        el: sprite,
-      });
-    });
-
-    const m = loadMetrics();
-    const rem = m.classRoster.filter((n) => !m.calledStudents.includes(n)).length;
-    duckSub.textContent = `Dùng chung danh sách lớp (${m.classRoster.length} HS • Còn ${rem} em chưa lên bảng trong lượt này).`;
-    return racers;
-  };
-
-  renderDuckLanes(pickDuckRacers());
-
-  duckLaneSelect.addEventListener('change', () => {
-    if (!duckRacing) {
-      renderDuckLanes(pickDuckRacers());
-    }
-  });
-
-  duckResetBtn.addEventListener('click', () => {
-    window.cancelAnimationFrame(duckRafId);
-    duckRacing = false;
-    duckStartBtn.disabled = false;
-    updateMetrics((m) => {
-      m.calledStudents = [];
-    });
-    syncWheelStatus();
-    duckBanner.textContent = 'Đã làm mới danh sách — tất cả chú vịt đã sẵn sàng ở vạch xuất phát!';
-    renderDuckLanes(pickDuckRacers());
-  });
-
-  duckStartBtn.addEventListener('click', () => {
-    if (duckRacing) return;
-    duckRacing = true;
-    duckStartBtn.disabled = true;
-
-    const racers = renderDuckLanes(pickDuckRacers());
-    duckBanner.textContent = '📣 CÁC CHÚ VỊT ĐANG BỨT TỐC VỀ ĐÍCH…';
-
-    const step = () => {
-      if (!duckRacing) return;
-      let winner: DuckRacer | null = null;
-
-      for (const r of racers) {
-        // Dramatic speed bursts so the race stays exciting
-        if (Math.random() < 0.08) {
-          r.speed = 0.22 + Math.random() * 0.52;
-        }
-        r.progress = Math.min(86, r.progress + r.speed);
-        r.el.style.left = `${r.progress.toFixed(1)}%`;
-        if (r.progress >= 86 && !winner) {
-          winner = r;
-        }
-      }
-
-      if (winner) {
-        duckRacing = false;
-        duckStartBtn.disabled = false;
-        const challenge = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
-        updateMetrics((draft) => {
-          draft.wheelSpins += 1;
-          draft.calledStudents.push(winner!.name);
-        });
-        syncWheelStatus();
-
-        duckBanner.textContent = '';
-        const winTitle = document.createElement('div');
-        winTitle.className = 'wheel-winner';
-        winTitle.textContent = `🏆 Mời lên bảng: ${winner.name}!`;
-        const winChal = document.createElement('div');
-        winChal.className = 'wheel-challenge';
-        winChal.textContent = `Thử thách: ${challenge}`;
-        duckBanner.append(winTitle, winChal);
-
-        const m = loadMetrics();
-        const rem = m.classRoster.filter((n) => !m.calledStudents.includes(n)).length;
-        duckSub.textContent = `Dùng chung danh sách lớp (${m.classRoster.length} HS • Còn ${rem} em chưa lên bảng trong lượt này).`;
-        return;
-      }
-
-      duckRafId = window.requestAnimationFrame(step);
-    };
-
-    duckRafId = window.requestAnimationFrame(step);
+  reloadFrameBtn.addEventListener('click', () => {
+    duckFrame.src = '/goi-ten-dua-vit.html';
   });
 
   duckHeader.append(duckTitle, duckSub, duckControls);
-  duckSection.append(duckHeader, duckBanner, duckRiver);
+  duckSection.append(duckHeader, duckFrame);
 
   // =========================================================================
   // GAME 2: ĐẤU TRƯỜNG TRẮC NGHIỆM LIVE + TOP 3 CÂU SAI + SỔ TAY LỖI

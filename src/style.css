@@ -2037,3 +2037,14 @@ body {
     transform: translateY(3px);
   }
 }
+
+
+.duck-iframe {
+  width: 100%;
+  height: min(82vh, 840px);
+  min-height: 620px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: #ffffff;
+  display: block;
+}
