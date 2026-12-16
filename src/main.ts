@@ -102,7 +102,24 @@ if (app) {
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
-  footer.textContent = UI_STRINGS.footer;
+
+  const footInner = document.createElement('div');
+  footInner.className = 'footer-inner';
+
+  const copyOwner = document.createElement('p');
+  copyOwner.className = 'copyright-owner';
+  copyOwner.textContent = UI_STRINGS.copyright.owner;
+
+  const copyRights = document.createElement('p');
+  copyRights.className = 'copyright-rights';
+  copyRights.textContent = UI_STRINGS.copyright.rights;
+
+  const footNote = document.createElement('p');
+  footNote.className = 'copyright-note';
+  footNote.textContent = `${UI_STRINGS.footer} • ${UI_STRINGS.copyright.credit}`;
+
+  footInner.append(copyOwner, copyRights, footNote);
+  footer.append(footInner);
 
   app.append(navbar.headerElement, main, footer, navbar.bottomNavElement);
 

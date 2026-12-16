@@ -1597,3 +1597,216 @@ ul.fb li {
   background: #ffffff;
   border: 1px solid var(--line);
 }
+
+
+/* ===== Playful & Harmonious Colorful Theme Polish ===== */
+:root {
+  --bg: light-dark(#f5fbf9, #0e1518);
+  --bg-accent: light-dark(#e6f7f1, #142429);
+  --surface: light-dark(#ffffff, #152025);
+  --surface-elevated: light-dark(#ffffff, #1b2930);
+  --line: light-dark(#d6ebe4, #263b42);
+  --primary: light-dark(#0f9f76, #34d399);
+  --primary-soft: light-dark(#e1f8f0, #12382e);
+  --accent: light-dark(#4f46e5, #818cf8);
+  --accent-soft: light-dark(#eef2ff, #1f2347);
+  --c-mint: light-dark(#10b981, #34d399);
+  --c-sky: light-dark(#0ea5e9, #38bdf8);
+  --c-amber: light-dark(#f59e0b, #fbbf24);
+  --c-coral: light-dark(#ec4899, #f472b6);
+  --c-violet: light-dark(#8b5cf6, #a78bfa);
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--c-mint) 12%, transparent) 0%, transparent 32%),
+    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--c-amber) 12%, transparent) 0%, transparent 30%),
+    radial-gradient(circle at 85% 82%, color-mix(in srgb, var(--c-sky) 11%, transparent) 0%, transparent 34%),
+    radial-gradient(circle at 15% 88%, color-mix(in srgb, var(--c-coral) 8%, transparent) 0%, transparent 30%);
+  background-attachment: fixed;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 14%, color-mix(in srgb, var(--c-amber) 22%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--c-sky) 18%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 55% 0%, color-mix(in srgb, var(--c-mint) 14%, transparent) 0%, transparent 50%),
+    var(--surface);
+  border: 2px solid color-mix(in srgb, var(--primary) 26%, var(--line));
+  border-radius: 28px;
+}
+
+.eyebrow {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-mint) 18%, var(--surface)),
+    color-mix(in srgb, var(--c-sky) 18%, var(--surface))
+  );
+  border: 1.5px solid color-mix(in srgb, var(--c-mint) 35%, transparent);
+}
+
+.section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Patrick Hand", "Be Vietnam Pro", cursive;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.logo-mark {
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--c-mint), var(--c-sky), var(--c-violet));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--c-sky) 30%, transparent);
+}
+
+.site-menu-desktop li:nth-child(1) a[aria-current="page"] {
+  background: color-mix(in srgb, var(--c-mint) 16%, var(--surface));
+  color: var(--c-mint);
+  border-color: var(--c-mint);
+}
+.site-menu-desktop li:nth-child(2) a[aria-current="page"] {
+  background: color-mix(in srgb, var(--c-sky) 16%, var(--surface));
+  color: var(--c-sky);
+  border-color: var(--c-sky);
+}
+.site-menu-desktop li:nth-child(3) a[aria-current="page"] {
+  background: color-mix(in srgb, var(--c-amber) 18%, var(--surface));
+  color: light-dark(#b45309, #fbbf24);
+  border-color: var(--c-amber);
+}
+.site-menu-desktop li:nth-child(4) a[aria-current="page"] {
+  background: color-mix(in srgb, var(--c-coral) 16%, var(--surface));
+  color: var(--c-coral);
+  border-color: var(--c-coral);
+}
+.site-menu-desktop li:nth-child(5) a[aria-current="page"] {
+  background: color-mix(in srgb, var(--c-violet) 16%, var(--surface));
+  color: var(--c-violet);
+  border-color: var(--c-violet);
+}
+
+.stat-card {
+  border-radius: 20px;
+  border-width: 1.5px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-card:nth-child(3n + 1) {
+  background: color-mix(in srgb, var(--c-mint) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--c-mint) 32%, var(--line));
+}
+.stat-card:nth-child(3n + 2) {
+  background: color-mix(in srgb, var(--c-sky) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--c-sky) 32%, var(--line));
+}
+.stat-card:nth-child(3n + 3) {
+  background: color-mix(in srgb, var(--c-amber) 11%, var(--surface));
+  border-color: color-mix(in srgb, var(--c-amber) 36%, var(--line));
+}
+
+.cell-card,
+.curriculum-card,
+.portal-link-card,
+.flashcard,
+.panel {
+  border-radius: 22px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cell-card:nth-child(4n + 1) {
+  border-top: 4px solid var(--c-mint);
+}
+.cell-card:nth-child(4n + 2) {
+  border-top: 4px solid var(--c-amber);
+}
+.cell-card:nth-child(4n + 3) {
+  border-top: 4px solid var(--c-sky);
+}
+.cell-card:nth-child(4n + 4) {
+  border-top: 4px solid var(--c-coral);
+}
+
+.curriculum-card:nth-child(4n + 1) {
+  border-left: 5px solid var(--c-mint);
+}
+.curriculum-card:nth-child(4n + 2) {
+  border-left: 5px solid var(--c-amber);
+}
+.curriculum-card:nth-child(4n + 3) {
+  border-left: 5px solid var(--c-sky);
+}
+.curriculum-card:nth-child(4n + 4) {
+  border-left: 5px solid var(--c-violet);
+}
+
+.flashcard:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, var(--c-mint), var(--c-sky));
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.philo-banner {
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-mint) 12%, var(--surface)),
+    color-mix(in srgb, var(--c-amber) 12%, var(--surface))
+  );
+  border: 1.5px solid color-mix(in srgb, var(--c-mint) 30%, var(--line));
+  border-left: 5px solid var(--c-mint);
+}
+
+/* ===== Copyright Footer ===== */
+.site-footer {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--primary) 24%, var(--line));
+  margin-top: 44px;
+  padding: 26px max(4vw, 16px) 34px;
+}
+
+.footer-inner {
+  max-inline-size: 980px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.copyright-owner {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.copyright-rights {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+.copyright-note {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--mute);
+  opacity: 0.9;
+}

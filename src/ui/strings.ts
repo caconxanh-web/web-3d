@@ -199,5 +199,11 @@ export const UI_STRINGS = {
     mo_rong: 'Mở rộng',
   } satisfies Record<PartGroup, string>,
   footer:
-    'Sinh học 3D — Dự án mô phỏng 3D KHTN lớp 6. Mô hình mang tính minh hoạ trực quan, không đúng tỉ lệ hiển vi thật.',
+    'Mô hình 3D & thí nghiệm mô phỏng mang tính trực quan sư phạm phục vụ môn KHTN THCS (chương trình GDPT 2018).',
+  copyright: {
+    owner: '© 2026 Cô Lê Thị Việt Hà — Cổng Học Tập Số KHTN (Lớp 6–9).',
+    rights:
+      'Bảo lưu mọi quyền về ý tưởng sư phạm và biên soạn học liệu. Khuyến khích sử dụng cho mục đích dạy học, tự ôn tập và nghiên cứu giáo dục phi thương mại.',
+    credit: 'Phát triển trên nền tảng Web 3D (Three.js) & AI có trách nhiệm trong giáo dục.',
+  },
 } as const;
