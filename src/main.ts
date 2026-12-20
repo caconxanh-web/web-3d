@@ -12,6 +12,7 @@ import { renderKnowledgeHub } from './ui/hub-knowledge';
 import { renderInfoPanel } from './ui/info-panel';
 import { renderLabHub } from './ui/lab-hub';
 import { createSiteNavbar, initSavedTheme, type AppRoute } from './ui/navbar';
+import { createPlantTropismLab, type TropismLabController } from './ui/plant-tropism-lab';
 import { createQuizPanel } from './ui/quiz';
 import { renderStemExhibition } from './ui/stem-exhibition';
 import { UI_STRINGS } from './ui/strings';
@@ -19,6 +20,7 @@ import { UI_STRINGS } from './ui/strings';
 const VALID_ROUTES: readonly AppRoute[] = [
   'trang-chu',
   'lab-3d',
+  'cam-ung-thuc-vat',
   'thuc-vat',
   'dong-vat',
   'vi-khuan',
@@ -94,6 +96,7 @@ initSavedTheme();
 
 const app = document.querySelector<HTMLDivElement>('#app');
 let activeViewer: CellViewer | null = null;
+let activeTropismLab: TropismLabController | null = null;
 
 if (app) {
   const navbar = createSiteNavbar(getRouteFromHash(window.location.hash));
@@ -433,6 +436,10 @@ if (app) {
       activeViewer.dispose();
       activeViewer = null;
     }
+    if (activeTropismLab) {
+      activeTropismLab.dispose();
+      activeTropismLab = null;
+    }
 
     const route = getRouteFromHash(window.location.hash);
     navbar.setActiveRoute(route);
@@ -442,6 +449,9 @@ if (app) {
       renderKnowledgeHub(main);
     } else if (route === 'lab-3d') {
       renderLabHub(main);
+    } else if (route === 'cam-ung-thuc-vat') {
+      activeTropismLab = createPlantTropismLab();
+      main.append(activeTropismLab.element);
     } else if (route === 'ai-detective') {
       renderAiDetectivePage(main);
     } else if (route === 'tro-choi') {

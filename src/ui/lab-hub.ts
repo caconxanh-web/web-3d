@@ -387,6 +387,28 @@ export function renderLabHub(container: HTMLElement): void {
 
   const extraSims = createExtraSimulationsGrid();
 
-  wrap.append(head, mHead, modelGrid, compareLink, simHead, simGrid, extraSims, calcHead, calcCard);
+  // Featured Banner: Cảm ứng ở thực vật — Phòng thí nghiệm 3D 360° (8 Experiments)
+  const featured = document.createElement('section');
+  featured.className = 'panel tropism-featured-banner';
+  const fLeft = document.createElement('div');
+  const fBadge = document.createElement('span');
+  fBadge.className = 'cell-card-badge';
+  fBadge.textContent = '✨ MỚI • PHÒNG THÍ NGHIỆM 3D 360°';
+  const fTitle = document.createElement('h2');
+  fTitle.style.marginTop = '8px';
+  fTitle.textContent = '🌱 Cảm ứng ở thực vật (8 Thí nghiệm 3D + Kiến thức + 15 câu Trắc nghiệm)';
+  const fDesc = document.createElement('p');
+  fDesc.className = 'small';
+  fDesc.textContent =
+    'Gồm đủ 5 thí nghiệm Hướng động (Hướng sáng Auxin, Hướng hóa, Hướng nước, Hướng trọng lực Clinostat, Hướng tiếp xúc) và 3 thí nghiệm Ứng động (Trinh nữ cụp lá, Bắt ruồi săn mồi, Hoa Bồ công anh nở/khép).';
+  fLeft.append(fBadge, fTitle, fDesc);
+
+  const fBtn = document.createElement('a');
+  fBtn.className = 'cta-primary';
+  fBtn.href = '#cam-ung-thuc-vat';
+  fBtn.textContent = 'Mở Phòng Lab 3D 360° →';
+  featured.append(fLeft, fBtn);
+
+  wrap.append(head, featured, mHead, modelGrid, compareLink, simHead, simGrid, extraSims, calcHead, calcCard);
   container.append(wrap);
 }

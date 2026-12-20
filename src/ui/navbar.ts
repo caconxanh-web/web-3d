@@ -3,6 +3,7 @@ import { UI_STRINGS } from './strings';
 export type AppRoute =
   | 'trang-chu'
   | 'lab-3d'
+  | 'cam-ung-thuc-vat'
   | 'thuc-vat'
   | 'dong-vat'
   | 'vi-khuan'
@@ -35,6 +36,7 @@ const PRIMARY_TABS: readonly TabNavItem[] = [
     icon: '🧬',
     matches: (r) =>
       r === 'lab-3d' ||
+      r === 'cam-ung-thuc-vat' ||
       r === 'thuc-vat' ||
       r === 'dong-vat' ||
       r === 'vi-khuan' ||

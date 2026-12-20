@@ -2408,3 +2408,479 @@ body {
   margin: 8px 0;
   display: block;
 }
+
+
+/* ===== Plant Tropism 3D 360° Virtual Lab ===== */
+.tropism-featured-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--c-mint) 14%, var(--surface)),
+    color-mix(in srgb, var(--c-sky) 14%, var(--surface))
+  );
+  border: 2px solid color-mix(in srgb, var(--c-mint) 40%, var(--line));
+}
+
+.tropism-lab-wrap {
+  max-inline-size: 1420px;
+  margin-inline: auto;
+  padding: 16px max(2.5vw, 12px) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tropism-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.tropism-header h1 {
+  font-size: clamp(19px, 2.2vw, 24px);
+  margin-top: 4px;
+}
+
+.tropism-mode-tabs,
+.tropism-stage-theme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tropism-mode-tabs button[aria-selected="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.tropism-grid {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr) 295px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 1120px) {
+  .tropism-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tropism-sidebar,
+.tropism-analysis {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tropism-sidebar-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  padding: 4px 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tropism-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mute);
+  padding: 6px 6px 2px;
+  letter-spacing: 0.03em;
+}
+
+.tropism-exp-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 10px;
+  min-block-size: 48px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: var(--bg);
+}
+
+.tropism-exp-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.tropism-exp-btn[aria-pressed="true"] small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tropism-exp-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tropism-exp-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.tropism-exp-text strong {
+  font-size: 13px;
+}
+
+.tropism-exp-text small {
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+.tropism-stage {
+  position: relative;
+  min-block-size: 440px;
+  height: min(62vh, 540px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: linear-gradient(180deg, #9be7f5 0%, #d9f6ec 55%, #eef5f2 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.tropism-stage.is-dark {
+  background: linear-gradient(180deg, #0b1220 0%, #162238 55%, #0f172a 100%);
+}
+
+.tropism-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tropism-pot-labels {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-around;
+  padding-inline: 20px;
+  pointer-events: none;
+}
+
+.tropism-pot-label {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.tropism-analysis h2 {
+  font-size: 17px;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tropism-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.tropism-metric-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tropism-metric-box.accent {
+  background: color-mix(in srgb, var(--c-amber) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--c-amber) 45%, var(--line));
+}
+
+.tropism-metric-lbl {
+  font-size: 11px;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.tropism-metric-val {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.tropism-analysis-body {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--line));
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tropism-analysis-head {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.tropism-analysis-body p {
+  margin: 0;
+}
+
+/* Bottom Control Dock */
+.tropism-dock {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tropism-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tropism-play-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.tropism-speed-group,
+.tropism-specific-controls,
+.tropism-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tropism-speed-group button,
+.tropism-presets button {
+  min-block-size: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.tropism-time-lbl {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.tropism-timeline {
+  flex: 1;
+  min-inline-size: 140px;
+  accent-color: var(--primary);
+}
+
+.tropism-exp-controls {
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.tropism-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
+  cursor: pointer;
+}
+
+.tropism-toggle-chip input {
+  accent-color: var(--primary);
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.tropism-trigger-btn {
+  background: #db2777;
+  color: #ffffff;
+  border-color: #be185d;
+}
+
+.tropism-trigger-btn.danger {
+  background: #be123c;
+  border-color: #9f1239;
+}
+
+.tropism-cam-row {
+  justify-content: flex-start;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+/* Knowledge Grid */
+.tropism-know-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 780px) {
+  .tropism-know-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Quiz View */
+.tropism-quiz-shell {
+  max-inline-size: 920px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tropism-quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tropism-quiz-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+}
+
+.tropism-quiz-score strong {
+  font-size: 20px;
+  color: var(--primary);
+}
+
+.tropism-prog-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-accent);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.tropism-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-mint), var(--c-sky));
+  transition: width 0.25s ease;
+}
+
+.tropism-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tropism-q-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+}
+
+.tropism-q-opts {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tropism-q-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 14px;
+  height: auto;
+  line-height: 1.4;
+}
+
+.opt-letter {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tropism-q-opt.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.tropism-q-opt.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.tropism-q-exp {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.tropism-q-exp.ok-bg {
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.tropism-q-exp.no-bg {
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}

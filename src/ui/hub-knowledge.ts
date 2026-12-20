@@ -82,6 +82,7 @@ export function renderKnowledgeHub(container: HTMLElement): void {
   const qlPills = document.createElement('div');
   qlPills.className = 'ql-pills';
   const shortcuts = [
+    { href: '#cam-ung-thuc-vat', label: '🌱 Cảm ứng thực vật 3D (8 TN)' },
     { href: '#thuc-vat', label: '🌿 Tế bào Thực vật 3D' },
     { href: '#nam-dam', label: '🍄 Nấm đảm 3D' },
     { href: '#tro-choi', label: '🦆 Đua Vịt & UFO Live' },
